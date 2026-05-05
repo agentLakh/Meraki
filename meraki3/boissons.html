@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boissons — Meraki Brunch &amp; Coffee</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .drinks-hero {
+      height: 60vh; min-height: 420px;
+      background: linear-gradient(160deg, var(--brown-dark) 0%, #1a0e06 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding-top: 80px;
+    }
+    .drinks-hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=80') center/cover;
+      opacity: 0.2;
+    }
+    .drinks-hero-content { position: relative; z-index: 2; text-align: center; color: white; }
+    .drinks-hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold-pale); margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .drinks-hero-eyebrow::before, .drinks-hero-eyebrow::after {
+      content: ''; width: 28px; height: 1px; background: var(--gold); opacity: 0.5;
+    }
+    .drinks-hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 300; line-height: 1;
+      color: var(--beige);
+    }
+    .drinks-hero-title em { color: var(--gold-light); font-style: italic; }
+    .drinks-hero-sub {
+      font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-top: 18px;
+    }
+    /* Grid photos top */
+    .drinks-photos {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; height: 240px;
+    }
+    .drinks-photos div { overflow: hidden; }
+    .drinks-photos img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; filter: brightness(0.88); }
+    .drinks-photos div:hover img { transform: scale(1.06); filter: brightness(1); }
+
+    /* Drinks section layout */
+    .drinks-section { padding: 80px 60px; background: var(--cream); }
+
+    .drinks-block { margin-bottom: 72px; }
+    .drinks-block-header {
+      display: flex; align-items: center; gap: 20px;
+      padding-bottom: 16px; border-bottom: 1px solid rgba(184,145,58,0.2); margin-bottom: 32px;
+    }
+    .drinks-block-num { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; color: var(--gold); font-style: italic; }
+    .drinks-block-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: var(--text-dark); }
+    .drinks-block-price {
+      margin-left: auto; font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; color: var(--gold); background: rgba(184,145,58,0.08);
+      padding: 4px 16px; font-style: italic;
+    }
+
+    /* Classiques grid (simple list) */
+    .drinks-simple-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; }
+    .drink-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 24px; background: white; border: 1px solid rgba(184,145,58,0.06);
+      transition: all 0.3s;
+    }
+    .drink-row:hover { background: var(--beige); border-color: rgba(184,145,58,0.2); }
+    .drink-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 500; color: var(--text-dark); }
+    .drink-price { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--brown); font-weight: 500; }
+
+    /* Lattes & featured */
+    .lattes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .lattes-list { display: flex; flex-direction: column; gap: 2px; }
+    .latte-item {
+      padding: 18px 24px; background: white; border: 1px solid rgba(184,145,58,0.06);
+      transition: all 0.3s;
+    }
+    .latte-item:hover { background: var(--beige); border-color: rgba(184,145,58,0.2); }
+    .latte-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: var(--text-dark); margin-bottom: 4px; }
+    .latte-desc { font-size: 0.8rem; font-weight: 300; color: var(--text-light); }
+    .lattes-image { overflow: hidden; border-radius: 0; }
+    .lattes-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Ice Tea cards */
+    .icetea-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .icetea-cards { display: flex; flex-direction: column; gap: 2px; }
+    .icetea-card {
+      padding: 20px 24px; background: white; border: 1px solid rgba(184,145,58,0.06);
+      transition: all 0.3s; border-left: 3px solid transparent;
+    }
+    .icetea-card:hover { border-left-color: var(--gold); background: var(--beige); }
+    .icetea-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: var(--text-dark); margin-bottom: 4px; }
+    .icetea-desc { font-size: 0.8rem; font-weight: 300; color: var(--text-light); font-style: italic; }
+    .icetea-image { overflow: hidden; min-height: 300px; }
+    .icetea-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Smoothies */
+    .smoothies-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .smoothie-card {
+      background: white; padding: 28px 24px;
+      border: 1px solid rgba(184,145,58,0.08); transition: all 0.4s;
+      border-top: 2px solid transparent;
+    }
+    .smoothie-card:hover { border-top-color: var(--gold); transform: translateY(-4px); }
+    .smoothie-emoji { font-size: 2rem; margin-bottom: 12px; }
+    .smoothie-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 500; color: var(--text-dark); margin-bottom: 6px; }
+    .smoothie-desc { font-size: 0.82rem; font-weight: 300; color: var(--text-light); line-height: 1.55; }
+
+    /* Matcha section */
+    .matcha-section { background: var(--beige); padding: 80px 60px; }
+    .matcha-photos { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; height: 260px; margin-bottom: 36px; overflow: hidden; }
+    .matcha-photos div { overflow: hidden; }
+    .matcha-photos img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .matcha-photos div:hover img { transform: scale(1.05); }
+    .matcha-items { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; }
+    .matcha-item {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 20px 24px; background: white; border: 1px solid rgba(184,145,58,0.06); transition: all 0.3s; gap: 12px;
+    }
+    .matcha-item:hover { background: rgba(184,145,58,0.04); border-color: rgba(184,145,58,0.2); }
+    .matcha-info {}
+    .matcha-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 500; color: var(--text-dark); margin-bottom: 4px; }
+    .matcha-desc { font-size: 0.8rem; font-weight: 300; color: var(--text-light); }
+    .matcha-price { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--brown); font-weight: 500; white-space: nowrap; }
+    .lait-vegetal { text-align: right; margin-top: 16px; font-size: 0.78rem; color: var(--text-light); font-weight: 300; font-style: italic; }
+
+    @media (max-width: 768px) {
+      .drinks-photos { grid-template-columns: 1fr 1fr; }
+      .drinks-section { padding: 60px 24px; }
+      .drinks-simple-list { grid-template-columns: 1fr; }
+      .lattes-grid { grid-template-columns: 1fr; }
+      .icetea-grid { grid-template-columns: 1fr; }
+      .smoothies-grid { grid-template-columns: 1fr 1fr; }
+      .matcha-section { padding: 60px 24px; }
+      .matcha-items { grid-template-columns: 1fr; }
+      .matcha-photos { grid-template-columns: 1fr 1fr; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo"><img src="images/logo.jpg" alt="Meraki" /></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="boissons.html">Boissons</a></li>
+    <li><a href="apropos.html">À Propos</a></li>
+    <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+  </ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="drinks-hero">
+  <div class="drinks-hero-bg"></div>
+  <div class="drinks-hero-content">
+    <p class="drinks-hero-eyebrow">Carte Temporaire</p>
+    <h1 class="drinks-hero-title">Nos <em>Boissons</em></h1>
+    <p class="drinks-hero-sub">Café · Matcha · Ice Tea · Smoothie</p>
+  </div>
+</section>
+
+<!-- PHOTO BANNER -->
+<div class="drinks-photos">
+  <div><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Coffee" /></div>
+  <div><img src="images/menu-drinks.jpg" alt="Boissons Meraki" /></div>
+  <div><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500&q=80" alt="Matcha" /></div>
+  <div><img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=500&q=80" alt="Smoothie" /></div>
+</div>
+
+<!-- DRINKS CONTENT -->
+<section class="drinks-section">
+
+  <!-- CLASSIQUES -->
+  <div class="drinks-block reveal">
+    <div class="drinks-block-header">
+      <span class="drinks-block-num">01</span>
+      <h2 class="drinks-block-title">Classiques</h2>
+    </div>
+    <div class="drinks-simple-list">
+      <div class="drink-row">
+        <span class="drink-name">Expresso</span>
+        <span class="drink-price">1 500 F</span>
+      </div>
+      <div class="drink-row">
+        <span class="drink-name">Double Espresso</span>
+        <span class="drink-price">2 000 F</span>
+      </div>
+      <div class="drink-row">
+        <span class="drink-name">Americano</span>
+        <span class="drink-price">2 500 F</span>
+      </div>
+      <div class="drink-row">
+        <span class="drink-name">Cappuccino</span>
+        <span class="drink-price">2 500 F</span>
+      </div>
+      <div class="drink-row">
+        <span class="drink-name">Chocolat Chaud &amp; Chantilly</span>
+        <span class="drink-price">4 500 F</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LATTÉS -->
+  <div class="drinks-block reveal">
+    <div class="drinks-block-header">
+      <span class="drinks-block-num">02</span>
+      <h2 class="drinks-block-title">Lattés</h2>
+      <span class="drinks-block-price">3 500 F — Chaud ou froid</span>
+    </div>
+    <div class="lattes-grid">
+      <div class="lattes-list">
+        <div class="latte-item">
+          <p class="latte-name">Latté Vanille</p>
+          <p class="latte-desc">Shot café, lait, vanille</p>
+        </div>
+        <div class="latte-item">
+          <p class="latte-name">Latté Noisette</p>
+          <p class="latte-desc">Shot café, lait, noisette</p>
+        </div>
+        <div class="latte-item">
+          <p class="latte-name">Latté Caramel</p>
+          <p class="latte-desc">Shot café, lait, caramel</p>
+        </div>
+        <div class="latte-item">
+          <p class="latte-name">Pink Latté</p>
+          <p class="latte-desc">Betterave, lait, vanille</p>
+        </div>
+        <div class="latte-item">
+          <p class="latte-name">Turmeric Latte</p>
+          <p class="latte-desc">Curcuma, lait, sucre de canne (extra shot café)</p>
+        </div>
+        <div class="latte-item">
+          <p class="latte-name">Mocha Blanc</p>
+          <p class="latte-desc">Shot café, lait, chocolat blanc</p>
+        </div>
+        <div class="latte-item">
+          <p class="latte-name">Tchaï Latte</p>
+          <p class="latte-desc">Épices tchaï, lait vapeur</p>
+        </div>
+      </div>
+      <div class="lattes-image">
+        <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?w=600&q=80" alt="Latté" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ICE TEA -->
+  <div class="drinks-block reveal">
+    <div class="drinks-block-header">
+      <span class="drinks-block-num">03</span>
+      <h2 class="drinks-block-title">Ice Tea</h2>
+      <span class="drinks-block-price">3 500 F</span>
+    </div>
+    <div class="icetea-grid">
+      <div class="icetea-cards">
+        <div class="icetea-card">
+          <p class="icetea-name">Ice Tea Pêche Hibiscus</p>
+          <p class="icetea-desc">Thé vert, pêche, hibiscus infusé</p>
+        </div>
+        <div class="icetea-card">
+          <p class="icetea-name">Ice Tea Pamplemousse-Lychee</p>
+          <p class="icetea-desc">Thé vert, pamplemousse, lychee</p>
+        </div>
+        <div class="icetea-card">
+          <p class="icetea-name">Ice Tea Mangue Passion</p>
+          <p class="icetea-desc">Thé vert, mangue, purée de passion</p>
+        </div>
+        <div class="icetea-card">
+          <p class="icetea-name">Ice Tea Fraise-Citron</p>
+          <p class="icetea-desc">Thé vert, fraises, citron</p>
+        </div>
+      </div>
+      <div class="icetea-image">
+        <img src="images/menu-drinks.jpg" alt="Ice Tea Meraki" />
+      </div>
+    </div>
+  </div>
+
+  <!-- SMOOTHIES -->
+  <div class="drinks-block reveal">
+    <div class="drinks-block-header">
+      <span class="drinks-block-num">04</span>
+      <h2 class="drinks-block-title">Smoothies</h2>
+      <span class="drinks-block-price">4 000 F</span>
+    </div>
+    <div class="smoothies-grid">
+      <div class="smoothie-card">
+        <div class="smoothie-emoji">🥥</div>
+        <p class="smoothie-name">Blue Piña</p>
+        <p class="smoothie-desc">Lait de coco, mangue, ananas, mangue, curaçao</p>
+      </div>
+      <div class="smoothie-card">
+        <div class="smoothie-emoji">🌅</div>
+        <p class="smoothie-name">Sunset Tropical</p>
+        <p class="smoothie-desc">Ananas, mangue, passion, fruit du dragon</p>
+      </div>
+      <div class="smoothie-card">
+        <div class="smoothie-emoji">🥜</div>
+        <p class="smoothie-name">Healthy Peanut</p>
+        <p class="smoothie-desc">Datte, lait d'amande, peanut butter</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- MATCHA -->
+<section class="matcha-section">
+  <div class="drinks-block-header reveal" style="margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid rgba(184,145,58,0.2);">
+    <span class="drinks-block-num">05</span>
+    <h2 class="drinks-block-title">Matcha</h2>
+  </div>
+
+  <div class="matcha-photos reveal">
+    <div><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500&q=80" alt="Matcha" /></div>
+    <div><img src="https://images.unsplash.com/photo-1536939459926-301728717817?w=500&q=80" alt="Matcha latte" /></div>
+    <div><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80" alt="Strawberry Matcha" /></div>
+  </div>
+
+  <div class="matcha-items reveal">
+    <div class="matcha-item">
+      <div class="matcha-info">
+        <p class="matcha-name">Matcha Classique</p>
+        <p class="matcha-desc">Matcha, lait</p>
+      </div>
+      <p class="matcha-price">3 500 F</p>
+    </div>
+    <div class="matcha-item">
+      <div class="matcha-info">
+        <p class="matcha-name">Strawberry Matcha</p>
+        <p class="matcha-desc">Matcha, lait, fraises</p>
+      </div>
+      <p class="matcha-price">4 500 F</p>
+    </div>
+    <div class="matcha-item">
+      <div class="matcha-info">
+        <p class="matcha-name">Matcha Vanilla Latte</p>
+        <p class="matcha-desc">Matcha, lait, vanille</p>
+      </div>
+      <p class="matcha-price">4 000 F</p>
+    </div>
+    <div class="matcha-item">
+      <div class="matcha-info">
+        <p class="matcha-name">Matcha XXL</p>
+        <p class="matcha-desc">600ml — Pour les grands amateurs</p>
+      </div>
+      <p class="matcha-price">6 000 F</p>
+    </div>
+  </div>
+  <p class="lait-vegetal reveal">Lait végétal +1 000 F</p>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner" style="background:var(--brown-dark)">
+  <div class="cta-text">
+    <p>Envie d'une pause ?</p>
+    <h2>Venez nous rejoindre<br />aux Almadies</h2>
+  </div>
+  <a href="reservation.html" class="btn-white">Réserver une table</a>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.jpg" alt="Meraki" />
+      <p>Votre brunch spot préféré à Dakar. Fait avec passion, servi avec âme.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/meraki.brunch.dkr" class="social-btn" target="_blank">📷</a>
+        <a href="tel:+221781456344" class="social-btn">📞</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="menu.html">Menu Food</a></li>
+        <li><a href="boissons.html">Boissons</a></li>
+        <li><a href="apropos.html">À Propos</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horaires</h4>
+      <p>Mardi – Dimanche<br />08h00 – 20h00<br /><br />Lundi<br />09h00 – 17h00</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Route de la Corniche Ouest<br />Almadies, Dakar<br />+221 78 145 63 44</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Meraki Brunch House. Tous droits réservés.</p>
+    <p>Dakar · Sénégal</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><div class="toast-title"></div><div class="toast-msg"></div></div>
+<script src="js/main.js"></script>
+</body>
+</html>

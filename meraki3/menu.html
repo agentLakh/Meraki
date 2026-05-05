@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Meraki Brunch House</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .menu-image-banner {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 220px;
+      gap: 4px;
+      overflow: hidden;
+    }
+    .menu-banner-img { overflow: hidden; }
+    .menu-banner-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.82); transition: transform 0.6s, filter 0.4s; }
+    .menu-banner-img:hover img { transform: scale(1.06); filter: brightness(1); }
+
+    .menu-intro {
+      background: var(--beige);
+      padding: 64px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+    .menu-intro-text { max-width: 560px; }
+    .menu-intro-text h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; color: var(--text-dark); line-height: 1.1; }
+    .menu-intro-text h1 em { font-style: italic; color: var(--brown); }
+    .menu-intro-text p { font-size: 0.9rem; font-weight: 300; color: var(--text-mid); line-height: 1.8; margin-top: 16px; }
+    .menu-intro-badge {
+      background: var(--brown-dark);
+      color: white;
+      padding: 28px 36px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .badge-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-pale); margin-bottom: 8px; }
+    .badge-text { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: white; }
+    .badge-sub { font-size: 0.75rem; font-weight: 300; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+    @media (max-width: 768px) {
+      .menu-image-banner { grid-template-columns: repeat(3, 1fr); }
+      .menu-image-banner .menu-banner-img:nth-child(n+4) { display: none; }
+      .menu-intro { flex-direction: column; padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo"><img src="images/logo.jpg" alt="Meraki" /></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="boissons.html">Boissons</a></li>
+    <li><a href="apropos.html">À Propos</a></li>
+    <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+  </ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- IMAGE BANNER -->
+<div style="margin-top:0; padding-top:80px;">
+  <div class="menu-image-banner">
+    <div class="menu-banner-img"><img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=500&q=80" alt="Eggs Benedict" /></div>
+    <div class="menu-banner-img"><img src="https://www.spendwithpennies.com/wp-content/uploads/2022/09/Avocado-Toast-SpendWithPennies-1.jpg" alt="Avocado Toast" /></div>
+    <div class="menu-banner-img"><img src="images/menu-food.jpg" alt="Menu Meraki" /></div>
+    <div class="menu-banner-img"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80" alt="Pancakes" /></div>
+    <div class="menu-banner-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500&q=80" alt="Burger" /></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="menu-intro">
+  <div class="menu-intro-text">
+    <p class="section-eyebrow">Notre carte</p>
+    <h1>La carte <em>Meraki</em><br />— faite avec âme</h1>
+    <p>Tous nos plats sont préparés à la commande avec des ingrédients frais sélectionnés chaque matin. Notre cuisine est 100% halal et inspirée des meilleures adresses brunch parisiennes.</p>
+  </div>
+  <div class="menu-intro-badge">
+    <p class="badge-label">Ouvert</p>
+    <p class="badge-text">08h – 20h</p>
+    <p class="badge-sub">Lundi 09h – 17h</p>
+  </div>
+</div>
+
+<!-- FULL MENU -->
+<section class="menu-full-section">
+
+  <!-- PETIT-DÉJEUNER -->
+  <div class="menu-category reveal">
+    <div class="menu-cat-header">
+      <span class="menu-cat-num">01</span>
+      <h2 class="menu-cat-name">Petit-Déjeuner</h2>
+    </div>
+    <div class="menu-items-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Egg Muffin</p>
+          <p class="item-desc">Pain muffin, bacon de bœuf, cheddar, œuf au plat, pommes sautées, crudités</p>
+        </div>
+        <p class="item-price">7 000 <span style="font-size:0.75rem;color:var(--text-light);font-family:'Jost';font-weight:300">F</span></p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Bagel César</p>
+          <p class="item-desc">Grand pain bagel à l'ail, cream cheese, poulet pané, parmesan, dinde, laitue et accompagnements</p>
+        </div>
+        <p class="item-price">8 000 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Bagel Saumon</p>
+          <p class="item-desc">Grand pain bagel, crème d'aneth, saumon, avocat, salade et accompagnements</p>
+        </div>
+        <p class="item-price">9 000 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Pâtes Alfredo</p>
+          <p class="item-desc">Pâtes, sauce crème et parmesan, poulet ou crevettes champignons</p>
+        </div>
+        <p class="item-price">8 500 F</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATEAU BREAKFAST -->
+  <div class="menu-category reveal">
+    <div class="menu-cat-header">
+      <span class="menu-cat-num">02</span>
+      <h2 class="menu-cat-name">Plateau Breakfast</h2>
+    </div>
+    <div class="menu-items-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Plateau Breakfast</p>
+          <p class="item-desc">Pain grillé, saucisse de volaille, galette de pommes de terre, salade, haricots blancs, bacon</p>
+        </div>
+        <p class="item-price">9 500 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Croissant Salé — Saumon Boursin</p>
+          <p class="item-desc">Croissant chaud garni de saumon fumé et boursin</p>
+        </div>
+        <p class="item-price">5 500 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Croissant Salé — Bressaola Comté</p>
+          <p class="item-desc">Croissant chaud garni de bressaola et comté</p>
+        </div>
+        <p class="item-price">6 500 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Œufs Bénédicte Bacon</p>
+          <p class="item-desc">Pain brioché, sauce tartare, saumon fumé ou bacon, sauce hollandaise, œuf poché, pommes de terre sautées</p>
+          <span class="item-badge">+2 000 F saumon</span>
+        </div>
+        <p class="item-price">8 000 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Brioche Cheddar Bacon</p>
+          <p class="item-desc">Pain brioché, sauce cheddar, omelette, bacon halal, pommes de terre sautées</p>
+        </div>
+        <p class="item-price">8 000 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Brioche Saumon Bénédicte</p>
+          <p class="item-desc">Supplément sur Œufs Bénédicte — version saumon fumé</p>
+          <span class="item-badge">Supplément</span>
+        </div>
+        <p class="item-price">+2 000 F</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SALADE -->
+  <div class="menu-category reveal">
+    <div class="menu-cat-header">
+      <span class="menu-cat-num">03</span>
+      <h2 class="menu-cat-name">Salade</h2>
+    </div>
+    <div class="menu-items-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Salade Burrata</p>
+          <p class="item-desc">Salade, pâtes, pesto, œufs mollets, cecina halal, burrata, crème balsamique</p>
+        </div>
+        <p class="item-price">10 500 F</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRUNCH -->
+  <div class="menu-category reveal">
+    <div class="menu-cat-header">
+      <span class="menu-cat-num">04</span>
+      <h2 class="menu-cat-name">Brunch</h2>
+    </div>
+    <div class="menu-items-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Brunch Parisien</p>
+          <p class="item-desc">Viennoiseries, crêpe jambon béchamel, fruits, yaourt, chocolat chaud, jus orange</p>
+          <span class="item-badge">✦ Signature</span>
+        </div>
+        <p class="item-price">13 000 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Découverte</p>
+          <p class="item-desc">1 latté ou Ice Tea · 1 plat au choix (hors burgers) · 1 dessert au choix</p>
+          <span class="item-badge">✦ Formule</span>
+        </div>
+        <p class="item-price">16 000 F</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST & BURGER -->
+  <div class="menu-category reveal">
+    <div class="menu-cat-header">
+      <span class="menu-cat-num">05</span>
+      <h2 class="menu-cat-name">Toast &amp; Burger</h2>
+    </div>
+
+    <!-- Toast images -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:28px;height:200px;overflow:hidden;">
+      <div style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1541519227354-08fa5d50c820?w=600&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Toast" /></div>
+      <div style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Burger" /></div>
+      <div style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Crispy Burger" /></div>
+    </div>
+
+    <div class="menu-items-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Avocado Toast</p>
+          <p class="item-desc">Pain de campagne, guacamole, jambon de bœuf, tomates cerises, pommes de terre sautées, salade</p>
+          <span class="item-badge">+2 000 F saumon</span>
+        </div>
+        <p class="item-price">8 500 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Chilli Con Carne Toast</p>
+          <p class="item-desc">Pain, guacamole, viande hachée, sauce chilli, galette de riz, pommes de terre sautées, salade</p>
+        </div>
+        <p class="item-price">9 000 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Signature Burger</p>
+          <p class="item-desc">Pain brioché, steak, cheddar, sauce crème champignons, salade crudité, pommes de terre sautées</p>
+          <span class="item-badge">✦ Best-Seller</span>
+        </div>
+        <p class="item-price">11 500 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Crispy Burger</p>
+          <p class="item-desc">Bun brioché, sweet spicy mayo, poulet frit façon asiatique, cheddar fondu, pickles, crudités</p>
+        </div>
+        <p class="item-price">12 000 F</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="menu-category reveal">
+    <div class="menu-cat-header">
+      <span class="menu-cat-num">06</span>
+      <h2 class="menu-cat-name">Desserts</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:28px;height:200px;overflow:hidden;">
+      <div style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Pancakes" /></div>
+      <div style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Dessert" /></div>
+      <div style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=600&q=80" style="width:100%;height:100%;object-fit:cover;" alt="Crêpes" /></div>
+    </div>
+
+    <div class="menu-items-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Fluffy Pancakes</p>
+          <p class="item-desc">Pancakes nuageux, coulis fruits rouges ou caramel spéculos</p>
+          <span class="item-badge">✦ Signature</span>
+        </div>
+        <p class="item-price">6 000 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Pancake Tiramisu</p>
+          <p class="item-desc">Pancakes moelleux, coulis fruits rouges ou caramel spéculos</p>
+        </div>
+        <p class="item-price">5 000 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Pain Perdu</p>
+          <p class="item-desc">Brioche façon pain perdu, coulis caramel ou fruits rouges</p>
+        </div>
+        <p class="item-price">5 000 F</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <p class="item-name">Crêpes</p>
+          <p class="item-desc">2 crêpes, nappage au choix : Nutella · Fraise · Sucre · Caramel</p>
+        </div>
+        <p class="item-price">4 000 F</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CTA -->
+<div class="cta-banner" style="background:var(--brown-dark)">
+  <div class="cta-text">
+    <p>Prêt à déguster ?</p>
+    <h2>Réservez votre table<br />dès maintenant</h2>
+  </div>
+  <a href="reservation.html" class="btn-white">Réserver</a>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.jpg" alt="Meraki" />
+      <p>Votre brunch spot préféré à Dakar. Fait avec passion, servi avec âme.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/meraki.brunch.dkr" class="social-btn" target="_blank">📷</a>
+        <a href="tel:+221781456344" class="social-btn">📞</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="menu.html">Menu Food</a></li>
+        <li><a href="boissons.html">Boissons</a></li>
+        <li><a href="apropos.html">À Propos</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horaires</h4>
+      <p>Mardi – Dimanche<br />08h00 – 20h00<br /><br />Lundi<br />09h00 – 17h00</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Route de la Corniche Ouest<br />Almadies, Dakar<br />+221 78 145 63 44</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Meraki Brunch House. Tous droits réservés.</p>
+    <p>Dakar · Sénégal</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <div class="toast-title"></div>
+  <div class="toast-msg"></div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

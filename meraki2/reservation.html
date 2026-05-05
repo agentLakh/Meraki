@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réservation — Meraki Brunch House</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== PAGE LAYOUT ===== */
+    .reservation-page {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+
+    /* ===== LEFT VISUAL PANEL ===== */
+    .res-visual {
+      position: sticky;
+      top: 80px;
+      height: calc(100svh - 80px);
+      overflow: hidden;
+    }
+
+    .res-visual-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 8s ease;
+    }
+
+    .res-visual:hover .res-visual-bg { transform: scale(1.04); }
+
+    .res-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent 50%, var(--cream) 100%),
+                  linear-gradient(to top, rgba(28,18,8,0.7) 0%, transparent 50%);
+    }
+
+    .res-visual-content {
+      position: absolute;
+      bottom: 4rem;
+      left: 4rem;
+      right: 0;
+    }
+
+    .res-visual-content .section-label {
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .res-visual-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 3.5vw, 4rem);
+      font-weight: 300;
+      color: var(--beige);
+      line-height: 1.1;
+    }
+
+    .res-visual-content h2 em { font-style: italic; color: var(--gold-pale); }
+
+    .res-visual-hours {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .res-visual-hour-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: rgba(242,234,216,0.7);
+    }
+
+    .res-visual-hour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ===== RIGHT FORM PANEL ===== */
+    .res-form-panel {
+      background: var(--cream);
+      padding: 5rem 5rem 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .res-form-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .res-form-header .section-label { margin-bottom: 1rem; }
+
+    .res-form-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 3.5vw, 4rem);
+      font-weight: 300;
+      color: var(--brown);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .res-form-header h1 em { font-style: italic; color: var(--gold); }
+
+    .res-form-header p {
+      font-size: 0.83rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      max-width: 400px;
+    }
+
+    /* ===== FORM STYLES ===== */
+    .res-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      margin-bottom: 1px;
+    }
+
+    .form-row.single { grid-template-columns: 1fr; }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.6rem;
+      padding-top: 0.2rem;
+    }
+
+    .form-group label span {
+      color: var(--gold);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 1.1rem 1.4rem;
+      background: white;
+      border: 1px solid var(--border-soft);
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-control::placeholder { color: rgba(122, 96, 64, 0.4); }
+
+    .form-control:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 145, 42, 0.08);
+    }
+
+    select.form-control {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A6040' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      padding-right: 3rem;
+      cursor: pointer;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-section-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      padding: 1.5rem 0 1rem;
+      display: block;
+      border-top: 1px solid var(--border-soft);
+      margin-top: 0.5rem;
+    }
+
+    /* Step indicator */
+    .form-steps {
+      display: flex;
+      gap: 0;
+      margin-bottom: 3rem;
+      border: 1px solid var(--border);
+    }
+
+    .form-step {
+      flex: 1;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-right: 1px solid var(--border);
+      cursor: default;
+    }
+
+    .form-step:last-child { border-right: none; }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-light);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .step-info { min-width: 0; }
+
+    .step-title {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .form-step.active .step-num {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: white;
+    }
+
+    .form-step.active .step-title { color: var(--gold); }
+
+    .form-step.done .step-num {
+      background: var(--brown);
+      border-color: var(--brown);
+      color: white;
+    }
+
+    /* Checkbox / radio options */
+    .occasion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 0.6rem;
+    }
+
+    .occasion-item {
+      position: relative;
+    }
+
+    .occasion-item input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .occasion-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.9rem 0.5rem;
+      background: white;
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .occasion-label:hover {
+      border-color: var(--gold-light);
+      background: var(--parchment);
+    }
+
+    .occasion-item input:checked + .occasion-label {
+      border-color: var(--gold);
+      background: rgba(184, 145, 42, 0.06);
+      color: var(--gold);
+    }
+
+    .occasion-emoji { font-size: 1.3rem; }
+
+    .occasion-text {
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .occasion-item input:checked + .occasion-label .occasion-text { color: var(--gold); }
+
+    /* Policy checkbox */
+    .policy-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .policy-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .policy-text {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .policy-text a { color: var(--gold); text-decoration: underline; }
+
+    /* Submit button */
+    .form-submit-wrap {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .btn-submit {
+      flex: 1;
+      padding: 1.3rem 2rem;
+      background: var(--gold);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .btn-submit:hover {
+      background: var(--brown);
+      border-color: var(--brown);
+    }
+
+    .btn-submit:active { transform: scale(0.99); }
+
+    .form-submit-note {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* ===== SUCCESS STATE ===== */
+    .res-success {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .res-success.show { display: flex; }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(184, 145, 42, 0.12);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 400;
+      color: var(--brown);
+    }
+
+    .success-text {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      max-width: 380px;
+    }
+
+    /* ===== QUICK CONTACT STRIP ===== */
+    .quick-contact {
+      background: var(--dark);
+      padding: 3rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .quick-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      color: var(--beige);
+    }
+
+    .quick-contact-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .quick-contact-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .quick-contact-value {
+      font-size: 0.88rem;
+      color: rgba(242,234,216,0.85);
+    }
+
+    .quick-contact-sep {
+      width: 1px;
+      height: 40px;
+      background: rgba(250,247,240,0.08);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .reservation-page { grid-template-columns: 1fr; padding-top: 64px; }
+      .res-visual { display: none; }
+      .res-form-panel { padding: 4rem 2rem; }
+      .quick-contact { grid-template-columns: 1fr; padding: 2.5rem 2rem; }
+      .quick-contact-sep { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .occasion-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-steps { display: none; }
+      .form-submit-wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body class="grain">
+
+  <!-- NAV -->
+  <nav class="nav scrolled" id="mainNav">
+    <div class="nav-logo">
+      <div>
+        <div class="nav-logo-text">Meraki</div>
+        <div class="nav-logo-sub">Brunch & Coffee · Dakar</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">À Propos</a></li>
+      <li><a href="reservation.html" class="nav-cta active">Réserver</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileClose">✕</button>
+    <a href="index.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">À Propos</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="reservation-page">
+
+    <!-- LEFT: VISUAL -->
+    <div class="res-visual">
+      <img
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85&fit=crop"
+        alt="Meraki Brunch House"
+        class="res-visual-bg"
+      />
+      <div class="res-visual-overlay"></div>
+      <div class="res-visual-content">
+        <span class="section-label">Bienvenue chez Meraki</span>
+        <h2>Réservez<br/>votre <em>table.</em></h2>
+        <div class="res-visual-hours">
+          <div class="res-visual-hour-item">
+            <div class="res-visual-hour-dot"></div>
+            <span>Mardi – Dimanche : 08h00 – 20h00</span>
+          </div>
+          <div class="res-visual-hour-item">
+            <div class="res-visual-hour-dot"></div>
+            <span>Lundi : 09h00 – 17h00</span>
+          </div>
+          <div class="res-visual-hour-item">
+            <div class="res-visual-hour-dot"></div>
+            <span>Groupes 6+ : appelez-nous directement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="res-form-panel">
+
+      <!-- Form Header -->
+      <div class="res-form-header fade-up">
+        <span class="section-label">Table pour vous</span>
+        <h1>Réserver <em>maintenant</em></h1>
+        <p>Assurez-vous votre place à notre table. Confirmez en quelques secondes et nous nous occupons du reste.</p>
+      </div>
+
+      <!-- Step indicators -->
+      <div class="form-steps fade-up">
+        <div class="form-step active" id="step1-ind">
+          <div class="step-num">1</div>
+          <div class="step-info"><div class="step-title">Vos coordonnées</div></div>
+        </div>
+        <div class="form-step" id="step2-ind">
+          <div class="step-num">2</div>
+          <div class="step-info"><div class="step-title">Date & Heure</div></div>
+        </div>
+        <div class="form-step" id="step3-ind">
+          <div class="step-num">3</div>
+          <div class="step-info"><div class="step-title">Confirmation</div></div>
+        </div>
+      </div>
+
+      <!-- SUCCESS MESSAGE (hidden by default) -->
+      <div class="res-success" id="successMsg">
+        <div class="success-icon">✓</div>
+        <div class="success-title">Réservation Reçue !</div>
+        <div class="success-text">
+          Merci pour votre réservation chez Meraki Brunch House. Nous vous confirmerons par WhatsApp ou par appel dans les plus brefs délais.<br/><br/>
+          À très bientôt aux Almadies ! 🥂
+        </div>
+        <a href="menu.html" class="btn btn-primary" style="margin-top: 1rem;">Voir le Menu en Attendant</a>
+      </div>
+
+      <!-- THE FORM -->
+      <form class="res-form fade-up" id="reservationForm" onsubmit="handleSubmit(event)" novalidate>
+
+        <!-- SECTION 1: Identité -->
+        <span class="form-section-label" style="border-top: none; margin-top: 0; padding-top: 0;">Vos coordonnées</span>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom <span>*</span></label>
+            <input type="text" class="form-control" placeholder="ex. Fatou" required id="fname" />
+          </div>
+          <div class="form-group">
+            <label>Nom <span>*</span></label>
+            <input type="text" class="form-control" placeholder="ex. Diallo" required id="lname" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Téléphone / WhatsApp <span>*</span></label>
+            <input type="tel" class="form-control" placeholder="+221 77 000 00 00" required id="phone" />
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" class="form-control" placeholder="email@exemple.com" id="email" />
+          </div>
+        </div>
+
+        <!-- SECTION 2: Réservation -->
+        <span class="form-section-label">Détails de la réservation</span>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date souhaitée <span>*</span></label>
+            <input type="date" class="form-control" required id="resDate" />
+          </div>
+          <div class="form-group">
+            <label>Heure <span>*</span></label>
+            <select class="form-control" required id="resTime">
+              <option value="" disabled selected>Choisir une heure</option>
+              <optgroup label="Matin">
+                <option value="08:00">08h00</option>
+                <option value="08:30">08h30</option>
+                <option value="09:00">09h00</option>
+                <option value="09:30">09h30</option>
+                <option value="10:00">10h00</option>
+                <option value="10:30">10h30</option>
+                <option value="11:00">11h00</option>
+                <option value="11:30">11h30</option>
+              </optgroup>
+              <optgroup label="Midi">
+                <option value="12:00">12h00</option>
+                <option value="12:30">12h30</option>
+                <option value="13:00">13h00</option>
+                <option value="13:30">13h30</option>
+                <option value="14:00">14h00</option>
+                <option value="14:30">14h30</option>
+              </optgroup>
+              <optgroup label="Après-midi">
+                <option value="15:00">15h00</option>
+                <option value="15:30">15h30</option>
+                <option value="16:00">16h00</option>
+                <option value="16:30">16h30</option>
+                <option value="17:00">17h00</option>
+                <option value="17:30">17h30</option>
+                <option value="18:00">18h00</option>
+                <option value="18:30">18h30</option>
+                <option value="19:00">19h00</option>
+                <option value="19:30">19h30</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre de personnes <span>*</span></label>
+            <select class="form-control" required id="guests">
+              <option value="" disabled selected>Nombre de couverts</option>
+              <option value="1">1 personne</option>
+              <option value="2">2 personnes</option>
+              <option value="3">3 personnes</option>
+              <option value="4">4 personnes</option>
+              <option value="5">5 personnes</option>
+              <option value="6+">6+ personnes (groupe)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Zone préférée</label>
+            <select class="form-control" id="zone">
+              <option value="" disabled selected>Choisir une zone</option>
+              <option value="interieur">Intérieur (salle principale)</option>
+              <option value="terrasse">Terrasse (en plein air)</option>
+              <option value="pas_de_pref">Pas de préférence</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SECTION 3: Occasion -->
+        <span class="form-section-label">Quelle est l'occasion ? <small style="font-weight:400; text-transform:none; letter-spacing:0;">(optionnel)</small></span>
+
+        <div class="occasion-grid">
+          <div class="occasion-item">
+            <input type="radio" name="occasion" id="occ-normal" value="normal" />
+            <label class="occasion-label" for="occ-normal">
+              <span class="occasion-emoji">☕</span>
+              <span class="occasion-text">Brunch du Weekend</span>
+            </label>
+          </div>
+          <div class="occasion-item">
+            <input type="radio" name="occasion" id="occ-birthday" value="birthday" />
+            <label class="occasion-label" for="occ-birthday">
+              <span class="occasion-emoji">🎂</span>
+              <span class="occasion-text">Anniversaire</span>
+            </label>
+          </div>
+          <div class="occasion-item">
+            <input type="radio" name="occasion" id="occ-valentine" value="romantic" />
+            <label class="occasion-label" for="occ-valentine">
+              <span class="occasion-emoji">💑</span>
+              <span class="occasion-text">Tête-à-Tête</span>
+            </label>
+          </div>
+          <div class="occasion-item">
+            <input type="radio" name="occasion" id="occ-business" value="business" />
+            <label class="occasion-label" for="occ-business">
+              <span class="occasion-emoji">💼</span>
+              <span class="occasion-text">Déjeuner Business</span>
+            </label>
+          </div>
+          <div class="occasion-item">
+            <input type="radio" name="occasion" id="occ-family" value="family" />
+            <label class="occasion-label" for="occ-family">
+              <span class="occasion-emoji">👨‍👩‍👧</span>
+              <span class="occasion-text">Repas en Famille</span>
+            </label>
+          </div>
+          <div class="occasion-item">
+            <input type="radio" name="occasion" id="occ-other" value="other" />
+            <label class="occasion-label" for="occ-other">
+              <span class="occasion-emoji">✨</span>
+              <span class="occasion-text">Autre</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- SECTION 4: Message -->
+        <span class="form-section-label">Remarques ou demandes spéciales</span>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Message (allergies, chaise bébé, gâteau...)</label>
+            <textarea class="form-control" placeholder="Ex : allergie aux fruits de mer, besoin d'une chaise haute pour bébé, préparation d'un gâteau d'anniversaire..." id="message"></textarea>
+          </div>
+        </div>
+
+        <!-- POLICY -->
+        <div class="policy-check">
+          <input type="checkbox" id="policy" required />
+          <label class="policy-text" for="policy">
+            J'accepte que mes données soient utilisées uniquement pour confirmer ma réservation. Meraki Brunch House s'engage à respecter votre vie privée.
+          </label>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="form-submit-wrap">
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span id="submitLabel">Confirmer ma Réservation</span>
+            <span id="submitArrow">→</span>
+          </button>
+          <div class="form-submit-note">
+            Confirmation par WhatsApp ou appel<br/>dans les plus brefs délais.
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- QUICK CONTACT STRIP -->
+  <div class="quick-contact">
+    <div class="quick-contact-item fade-up">
+      <div class="quick-contact-icon">📞</div>
+      <div>
+        <div class="quick-contact-label">Appel & WhatsApp</div>
+        <div class="quick-contact-value">+221.78.145.63.44</div>
+      </div>
+    </div>
+    <div class="quick-contact-sep"></div>
+    <div class="quick-contact-item fade-up fade-up-delay-1">
+      <div class="quick-contact-icon">📍</div>
+      <div>
+        <div class="quick-contact-label">Adresse</div>
+        <div class="quick-contact-value">Corniche Ouest, Almadies — À côté de Delya</div>
+      </div>
+    </div>
+    <div class="quick-contact-sep"></div>
+    <div class="quick-contact-item fade-up fade-up-delay-2">
+      <div class="quick-contact-icon">📷</div>
+      <div>
+        <div class="quick-contact-label">Instagram</div>
+        <div class="quick-contact-value">@meraki.brunch.dkr</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 0.1em; color: var(--beige);">MERAKI</div>
+        <div class="nav-logo-sub" style="margin-top: 0.3rem;">Brunch House · Dakar</div>
+        <p class="footer-desc">Mettre son âme dans chaque plat. Une expérience culinaire unique au cœur des Almadies.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="menu.html">Notre Menu</a></li>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Horaires</div>
+        <ul class="footer-links">
+          <li><a>Mardi – Dimanche : 08h – 20h</a></li>
+          <li><a>Lundi : 09h – 17h</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span>Route de la Corniche Ouest, Almadies, Dakar</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span>+221.78.145.63.44</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📷</span><span>@meraki.brunch.dkr</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Meraki Brunch House. Tous droits réservés.</span>
+      <span>Dakar, Sénégal</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Set min date to today
+    const dateInput = document.getElementById('resDate');
+    if (dateInput) {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      dateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+
+    // Form submit handler
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      const form = document.getElementById('reservationForm');
+      const fname = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const resDate = document.getElementById('resDate').value;
+      const resTime = document.getElementById('resTime').value;
+      const guests = document.getElementById('guests').value;
+      const policy = document.getElementById('policy').checked;
+
+      // Basic validation
+      if (!fname || !phone || !resDate || !resTime || !guests || !policy) {
+        alert('Merci de remplir tous les champs obligatoires (*).');
+        return;
+      }
+
+      // Simulate submission
+      const submitBtn = document.getElementById('submitBtn');
+      const submitLabel = document.getElementById('submitLabel');
+      const submitArrow = document.getElementById('submitArrow');
+
+      submitLabel.textContent = 'Envoi en cours...';
+      submitArrow.textContent = '⏳';
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        document.querySelector('.res-form-header').style.display = 'none';
+        document.querySelector('.form-steps').style.display = 'none';
+        document.getElementById('successMsg').classList.add('show');
+      }, 1800);
+    }
+
+    // Date input — update step indicators visually as user fills fields
+    const fields = ['fname', 'lname', 'phone', 'resDate', 'resTime', 'guests'];
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', updateSteps);
+        el.addEventListener('change', updateSteps);
+      }
+    });
+
+    function updateSteps() {
+      const s1 = document.getElementById('fname')?.value && document.getElementById('lname')?.value && document.getElementById('phone')?.value;
+      const s2 = document.getElementById('resDate')?.value && document.getElementById('resTime')?.value && document.getElementById('guests')?.value;
+
+      const step1 = document.getElementById('step1-ind');
+      const step2 = document.getElementById('step2-ind');
+      const step3 = document.getElementById('step3-ind');
+
+      if (s1 && s2) {
+        step1.classList.add('done'); step1.classList.remove('active');
+        step2.classList.add('done'); step2.classList.remove('active');
+        step3.classList.add('active');
+      } else if (s1) {
+        step1.classList.add('done'); step1.classList.remove('active');
+        step2.classList.add('active');
+        step3.classList.remove('done', 'active');
+      } else {
+        step1.classList.add('active');
+        step1.classList.remove('done');
+        step2.classList.remove('done', 'active');
+        step3.classList.remove('done', 'active');
+      }
+    }
+  </script>
+</body>
+</html>

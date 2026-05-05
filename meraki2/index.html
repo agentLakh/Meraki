@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meraki Brunch House — Dakar</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 700px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      position: relative;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 5rem 4rem 5rem 4rem;
+      z-index: 2;
+    }
+
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--dark) 60%, var(--brown) 100%);
+      z-index: -1;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-eyebrow-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-eyebrow-text {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      line-height: 0.88;
+      color: var(--beige);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-title .line { display: block; overflow: hidden; }
+
+    .hero-title .line-inner {
+      display: block;
+      animation: slideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    .hero-title .line:nth-child(1) .line-inner { animation-delay: 0.1s; }
+    .hero-title .line:nth-child(2) .line-inner { animation-delay: 0.2s; }
+    .hero-title .line:nth-child(3) .line-inner { animation-delay: 0.3s; }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-desc {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: rgba(242, 234, 216, 0.6);
+      max-width: 380px;
+      margin-bottom: 3rem;
+      animation: fadeIn 1s ease 0.6s forwards;
+      opacity: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      animation: fadeIn 1s ease 0.8s forwards;
+      opacity: 0;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgba(242, 234, 216, 0.4);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeIn 1s ease 1.2s forwards;
+      opacity: 0;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease infinite 2s;
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* Hero Right — Image Mosaic */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-img-main {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 8s ease;
+    }
+
+    .hero:hover .hero-img-main {
+      transform: scale(1.04);
+    }
+
+    .hero-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--dark) 0%, transparent 40%);
+    }
+
+    /* Floating pill */
+    .hero-pill {
+      position: absolute;
+      bottom: 3rem;
+      left: -60px;
+      background: var(--cream);
+      padding: 1.4rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      box-shadow: var(--shadow);
+      animation: fadeIn 1s ease 1s forwards;
+      opacity: 0;
+      z-index: 10;
+    }
+
+    .hero-pill-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .hero-pill-text {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .hero-pill-sub {
+      font-size: 0.65rem;
+      color: var(--text-light);
+      letter-spacing: 0.1em;
+    }
+
+    /* Hero Hours Badge */
+    .hero-hours {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      background: rgba(28, 18, 8, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      text-align: center;
+      animation: fadeIn 1s ease 1.1s forwards;
+      opacity: 0;
+    }
+
+    .hero-hours-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-hours-time {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--beige);
+    }
+
+    .hero-hours-note {
+      font-size: 0.6rem;
+      color: rgba(242, 234, 216, 0.5);
+      margin-top: 0.2rem;
+    }
+
+    /* ===== INTRO STRIP ===== */
+    .intro-strip {
+      background: var(--gold);
+      padding: 1.2rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      overflow: hidden;
+    }
+
+    .intro-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .intro-strip-icon { font-size: 1rem; }
+
+    .intro-strip-text {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .intro-strip-sep {
+      width: 1px;
+      height: 20px;
+      background: rgba(250, 247, 240, 0.3);
+      flex-shrink: 0;
+    }
+
+    /* ===== SIGNATURE SECTION ===== */
+    .signature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+    }
+
+    .signature-visual {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .signature-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s ease;
+    }
+
+    .signature-visual:hover .signature-img {
+      transform: scale(1.05);
+    }
+
+    .signature-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 160px;
+      height: 160px;
+      border: 1px solid rgba(250, 247, 240, 0.4);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--cream);
+      background: rgba(28, 18, 8, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .signature-badge-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--gold-pale);
+    }
+
+    .signature-badge-text {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .signature-content {
+      background: var(--parchment);
+      padding: 7rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .signature-content .section-label { margin-bottom: 1.5rem; }
+
+    .signature-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 3.5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--brown);
+      margin-bottom: 2rem;
+    }
+
+    .signature-content h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .signature-content p {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      max-width: 420px;
+      margin-bottom: 3rem;
+    }
+
+    .signature-stats {
+      display: flex;
+      gap: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-top: 0.3rem;
+    }
+
+    /* ===== MENU PREVIEW ===== */
+    .menu-preview {
+      padding: 7rem 4rem;
+      background: var(--cream);
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 4rem;
+      border: 1px solid var(--border);
+    }
+
+    .menu-tab {
+      padding: 0.9rem 2.2rem;
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      border-right: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .menu-tab:last-child { border-right: none; }
+
+    .menu-tab:hover,
+    .menu-tab.active {
+      background: var(--gold);
+      color: var(--cream);
+    }
+
+    .menu-panel { display: none; }
+    .menu-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+    .menu-card {
+      background: white;
+      overflow: hidden;
+      transition: var(--transition);
+      border: 1px solid var(--border-soft);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .menu-card:hover .menu-card-img { transform: scale(1.06); }
+
+    .menu-card-body {
+      padding: 1.5rem 1.8rem 2rem;
+    }
+
+    .menu-card-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .menu-card-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-card-desc {
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: var(--text-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .menu-card-price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .menu-card-price span {
+      font-size: 0.7rem;
+      font-family: var(--font-body);
+      color: var(--text-light);
+      margin-left: 0.3rem;
+    }
+
+    .menu-cta-wrap {
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    /* ===== AMBIANCE GALLERY ===== */
+    .gallery {
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: 320px 320px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-item:nth-child(1) {
+      grid-column: 1 / 3;
+      grid-row: 1;
+    }
+
+    .gallery-item:nth-child(2) {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .gallery-item:nth-child(3) {
+      grid-column: 4 / 6;
+      grid-row: 1;
+    }
+
+    .gallery-item:nth-child(4) {
+      grid-column: 1 / 2;
+      grid-row: 2;
+    }
+
+    .gallery-item:nth-child(5) {
+      grid-column: 2 / 4;
+      grid-row: 2;
+    }
+
+    .gallery-item:nth-child(6) {
+      grid-column: 4 / 6;
+      grid-row: 2;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .gallery-item:hover .gallery-img { transform: scale(1.08); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 18, 8, 0);
+      transition: background 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      background: rgba(28, 18, 8, 0.35);
+    }
+
+    .gallery-label {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: white;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .gallery-item:hover .gallery-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      background: var(--dark);
+      padding: 7rem 4rem;
+      overflow: hidden;
+    }
+
+    .testimonials .section-header .section-label { color: var(--gold-light); }
+    .testimonials .section-header h2 { color: var(--beige); }
+
+    .testimonials-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .testimonial-card {
+      border: 1px solid rgba(250, 247, 240, 0.08);
+      padding: 2.5rem;
+      background: rgba(255, 255, 255, 0.03);
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--gold);
+      background: rgba(184, 145, 42, 0.05);
+    }
+
+    .testimonial-stars {
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--beige);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(250, 247, 240, 0.08);
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .testimonial-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--beige);
+    }
+
+    .testimonial-date {
+      font-size: 0.65rem;
+      color: rgba(242, 234, 216, 0.4);
+      margin-top: 0.2rem;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      position: relative;
+      height: 60vh;
+      min-height: 400px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(28,18,8,0.6), rgba(28,18,8,0.75));
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+    }
+
+    .cta-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 300;
+      color: var(--beige);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .cta-content h2 em { color: var(--gold-pale); font-style: italic; }
+
+    .cta-content p {
+      font-size: 0.9rem;
+      color: rgba(242, 234, 216, 0.7);
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    .cta-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 50vh; }
+      .hero-left { padding: 3rem 2rem; }
+      .hero-pill { left: 2rem; bottom: -30px; }
+      .signature { grid-template-columns: 1fr; }
+      .signature-visual { height: 50vh; }
+      .signature-content { padding: 4rem 2rem; }
+      .menu-panel.active { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 280px); }
+      .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+      .gallery-item:nth-child(2) { grid-column: 1; grid-row: 2; }
+      .gallery-item:nth-child(3) { grid-column: 2; grid-row: 2; }
+      .gallery-item:nth-child(4) { grid-column: 1; grid-row: 3; }
+      .gallery-item:nth-child(5) { grid-column: 2; grid-row: 3; }
+      .gallery-item:nth-child(6) { display: none; }
+      .testimonials-track { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .intro-strip { gap: 2rem; flex-wrap: wrap; }
+      .intro-strip-sep { display: none; }
+      .menu-tabs { flex-wrap: wrap; }
+      .menu-tab { flex: 1; min-width: 80px; border-right: none; border-bottom: 1px solid var(--border); }
+      .menu-panel.active { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; grid-template-rows: repeat(3, 240px); }
+      .gallery-item { grid-column: 1 !important; grid-row: auto !important; }
+      .gallery-item:nth-child(n+4) { display: none; }
+      .cta-buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body class="grain">
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-logo">
+      <div>
+        <div class="nav-logo-text">Meraki</div>
+        <div class="nav-logo-sub">Brunch & Coffee · Dakar</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">À Propos</a></li>
+      <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileClose">✕</button>
+    <a href="index.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">À Propos</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Route de la Corniche Ouest, Almadies · Dakar</span>
+      </div>
+
+      <h1 class="hero-title display-xl">
+        <span class="line"><span class="line-inner">L'art du</span></span>
+        <span class="line"><span class="line-inner" style="padding-left:1.5rem;"><em>Brunch</em></span></span>
+        <span class="line"><span class="line-inner">élevé.</span></span>
+      </h1>
+
+      <p class="hero-desc">
+        Une expérience culinaire raffinée au cœur de Dakar. Ingrédients frais, recettes signature, ambiance unique — Meraki, c'est mettre son âme dans chaque assiette.
+      </p>
+
+      <div class="hero-actions">
+        <a href="reservation.html" class="btn btn-primary">Réserver une Table</a>
+        <a href="menu.html" class="btn btn-outline">Voir le Menu</a>
+      </div>
+
+      <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        <span>Défiler</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img
+        src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=900&q=85&fit=crop"
+        alt="Brunch Meraki"
+        class="hero-img-main"
+      />
+      <div class="hero-img-overlay"></div>
+
+      <div class="hero-hours">
+        <span class="hero-hours-label">Horaires</span>
+        <div class="hero-hours-time">08h – 20h</div>
+        <div class="hero-hours-note">Lundi : 09h – 17h</div>
+      </div>
+
+      <div class="hero-pill">
+        <div class="hero-pill-icon">☕</div>
+        <div>
+          <div class="hero-pill-text">Made with Love</div>
+          <div class="hero-pill-sub">Fresh ingredients · Always</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip">
+    <div class="intro-strip-item">
+      <span class="intro-strip-icon">🌿</span>
+      <span class="intro-strip-text">Ingrédients Frais</span>
+    </div>
+    <div class="intro-strip-sep"></div>
+    <div class="intro-strip-item">
+      <span class="intro-strip-icon">☕</span>
+      <span class="intro-strip-text">Spécialités Café & Matcha</span>
+    </div>
+    <div class="intro-strip-sep"></div>
+    <div class="intro-strip-item">
+      <span class="intro-strip-icon">🥂</span>
+      <span class="intro-strip-text">Brunch Tous les Jours</span>
+    </div>
+    <div class="intro-strip-sep"></div>
+    <div class="intro-strip-item">
+      <span class="intro-strip-icon">📍</span>
+      <span class="intro-strip-text">Almadies, Dakar</span>
+    </div>
+  </div>
+
+  <!-- SIGNATURE SECTION -->
+  <section class="signature">
+    <div class="signature-visual fade-up">
+      <img
+        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=85&fit=crop"
+        alt="Plat Signature Meraki"
+        class="signature-img"
+      />
+      <div class="signature-badge">
+        <div class="signature-badge-num">★</div>
+        <div class="signature-badge-text">Signature<br/>Brunch</div>
+      </div>
+    </div>
+
+    <div class="signature-content">
+      <span class="section-label fade-up">Notre Philosophie</span>
+      <h2 class="fade-up fade-up-delay-1">
+        Chaque plat,<br/>une <em>œuvre</em><br/>de passion.
+      </h2>
+      <p class="fade-up fade-up-delay-2">
+        Chez Meraki, nous croyons que la nourriture est bien plus qu'une nécessité. C'est une expérience sensorielle, une célébration des saveurs et du partage. Chaque assiette est préparée avec soin, avec les meilleurs ingrédients frais du marché.
+      </p>
+      <a href="about.html" class="btn btn-dark fade-up fade-up-delay-3" style="align-self: flex-start;">Notre Histoire</a>
+
+      <div class="signature-stats fade-up fade-up-delay-4">
+        <div>
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Plats au Menu</div>
+        </div>
+        <div>
+          <div class="stat-num">7j</div>
+          <div class="stat-label">Sur 7</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Halal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU PREVIEW -->
+  <section class="menu-preview">
+    <div class="section-header">
+      <span class="section-label">Notre Carte</span>
+      <h2 class="display-md" style="color: var(--brown); margin-top: 0.8rem;">Sélection du Moment</h2>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchTab('brunch', this)">Brunch</button>
+      <button class="menu-tab" onclick="switchTab('toasts', this)">Toasts & Burgers</button>
+      <button class="menu-tab" onclick="switchTab('desserts', this)">Desserts</button>
+      <button class="menu-tab" onclick="switchTab('boissons', this)">Boissons</button>
+    </div>
+
+    <!-- Brunch -->
+    <div class="menu-panel active" id="panel-brunch">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=85&fit=crop" alt="Brunch Parisien" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Brunch Complet</div>
+          <div class="menu-card-name">Brunch Parisien</div>
+          <div class="menu-card-desc">Viennoiseries, crêpe jambon béchamel, fruits, yaourt, chocolat chaud, jus d'orange</div>
+          <div class="menu-card-price">13 000 <span>FCFA</span></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up fade-up-delay-1">
+        <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600&q=85&fit=crop" alt="Oeufs Bénédicte" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Petit-Déjeuner</div>
+          <div class="menu-card-name">Oeufs Bénédicte Bacon</div>
+          <div class="menu-card-desc">Pain brioché, sauce hollandaise, oeuf poché, bacon halal, pommes de terre sautées</div>
+          <div class="menu-card-price">8 000 <span>FCFA</span></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up fade-up-delay-2">
+        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=85&fit=crop" alt="Fluffy Pancakes" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Plateau</div>
+          <div class="menu-card-name">Plateau Breakfast</div>
+          <div class="menu-card-desc">Pain grillé, saucisse de volaille, galette de pommes de terre, salade, haricots blancs, bacon</div>
+          <div class="menu-card-price">9 500 <span>FCFA</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toasts & Burgers -->
+    <div class="menu-panel" id="panel-toasts">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1603046891744-76e6481cf539?w=600&q=85&fit=crop" alt="Avocado Toast" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Toast</div>
+          <div class="menu-card-name">Avocado Toast</div>
+          <div class="menu-card-desc">Pain de campagne, guacamole, jambon de boeuf, tomates cerises, pommes de terre sautées, salade</div>
+          <div class="menu-card-price">8 500 <span>FCFA</span></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up fade-up-delay-1">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=85&fit=crop" alt="Signature Burger" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Burger</div>
+          <div class="menu-card-name">Signature Burger</div>
+          <div class="menu-card-desc">Pain brioché, steak, cheddar, sauce crème champignons, salade crudité, pommes de terre sautées</div>
+          <div class="menu-card-price">11 500 <span>FCFA</span></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up fade-up-delay-2">
+        <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?w=600&q=85&fit=crop" alt="Crispy Burger" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Burger</div>
+          <div class="menu-card-name">Crispy Burger</div>
+          <div class="menu-card-desc">Bun brioché, sweet spicy mayo, poulet frit façon asiatique, cheddar fondu, pickles, crudités</div>
+          <div class="menu-card-price">12 000 <span>FCFA</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desserts -->
+    <div class="menu-panel" id="panel-desserts">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600&q=85&fit=crop" alt="Fluffy Pancakes" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Dessert</div>
+          <div class="menu-card-name">Fluffy Pancakes</div>
+          <div class="menu-card-desc">Pancakes nuageux, coulis fruits rouges ou caramel spéculos</div>
+          <div class="menu-card-price">6 000 <span>FCFA</span></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up fade-up-delay-1">
+        <img src="https://images.unsplash.com/photo-1515516969-d4008cc6241a?w=600&q=85&fit=crop" alt="Crêpes" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Dessert</div>
+          <div class="menu-card-name">Crêpes</div>
+          <div class="menu-card-desc">2 crêpes, nappage au choix : Nutella, fraise, sucre ou caramel</div>
+          <div class="menu-card-price">4 000 <span>FCFA</span></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up fade-up-delay-2">
+        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=85&fit=crop" alt="Pain Perdu" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Dessert</div>
+          <div class="menu-card-name">Pain Perdu</div>
+          <div class="menu-card-desc">Brioche façon pain perdu, coulis caramel ou fruits rouges</div>
+          <div class="menu-card-price">5 000 <span>FCFA</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boissons -->
+    <div class="menu-panel" id="panel-boissons">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=600&q=85&fit=crop" alt="Matcha" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Matcha</div>
+          <div class="menu-card-name">Strawberry Matcha</div>
+          <div class="menu-card-desc">Matcha, lait, fraises fraîches — une combinaison douce et fruitée</div>
+          <div class="menu-card-price">4 500 <span>FCFA</span></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up fade-up-delay-1">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=85&fit=crop" alt="Latté" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Lattés</div>
+          <div class="menu-card-name">Latté Vanille</div>
+          <div class="menu-card-desc">Shot café, lait velouté, vanille — chaud ou froid</div>
+          <div class="menu-card-price">3 500 <span>FCFA</span></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up fade-up-delay-2">
+        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=600&q=85&fit=crop" alt="Smoothie" class="menu-card-img" />
+        <div class="menu-card-body">
+          <div class="menu-card-label">Smoothie</div>
+          <div class="menu-card-name">Sunset Tropical</div>
+          <div class="menu-card-desc">Ananas, mangue, passion, fruit du dragon — un voyage en verre</div>
+          <div class="menu-card-price">4 000 <span>FCFA</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-cta-wrap">
+      <a href="menu.html" class="btn btn-primary">Voir la Carte Complète</a>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=85&fit=crop" alt="Ambiance" class="gallery-img" />
+      <div class="gallery-overlay"><div class="gallery-label">Notre Ambiance</div></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=85&fit=crop" alt="Café" class="gallery-img" />
+      <div class="gallery-overlay"><div class="gallery-label">Café d'Auteur</div></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?w=800&q=85&fit=crop" alt="Brunch" class="gallery-img" />
+      <div class="gallery-overlay"><div class="gallery-label">Brunch de Luxe</div></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=85&fit=crop" alt="Burger" class="gallery-img" />
+      <div class="gallery-overlay"><div class="gallery-label">Saveurs Intenses</div></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=800&q=85&fit=crop" alt="Pâtisserie" class="gallery-img" />
+      <div class="gallery-overlay"><div class="gallery-label">Pâtisseries Maison</div></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=800&q=85&fit=crop" alt="Smoothie" class="gallery-img" />
+      <div class="gallery-overlay"><div class="gallery-label">Boissons Fraîches</div></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-header fade-up">
+      <span class="section-label">Avis Clients</span>
+      <h2 class="display-md" style="margin-top:0.8rem;">Ce qu'ils disent de nous</h2>
+    </div>
+
+    <div class="testimonials-track">
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"Le meilleur brunch que j'ai eu à Dakar. L'Avocado Toast est divin et le matcha est absolument parfait. L'ambiance est chic et relaxante."</div>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/80?img=47" alt="Fatou D." class="testimonial-avatar" />
+          <div>
+            <div class="testimonial-name">Fatou D.</div>
+            <div class="testimonial-date">Dakar · Mars 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-up fade-up-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"Un endroit hors du commun à Almadies. Le Brunch Parisien est copieux et délicieux, le cadre est magnifique. On y revient chaque weekend !"</div>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/80?img=32" alt="Moussa K." class="testimonial-avatar" />
+          <div>
+            <div class="testimonial-name">Moussa K.</div>
+            <div class="testimonial-date">Dakar · Avril 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-up fade-up-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"Les Fluffy Pancakes sont une expérience à part entière. Et le Pink Latté est trop beau pour être vrai ! Service impeccable, décor sublime."</div>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/80?img=58" alt="Aminata S." class="testimonial-avatar" />
+          <div>
+            <div class="testimonial-name">Aminata S.</div>
+            <div class="testimonial-date">Dakar · Mai 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA RESERVATION -->
+  <section class="cta-section">
+    <img src="https://images.unsplash.com/photo-1579027989536-b7b1f875659b?w=1400&q=85&fit=crop" alt="Meraki Table" class="cta-bg" data-parallax="-0.2" />
+    <div class="cta-overlay"></div>
+    <div class="cta-content fade-up">
+      <h2>Réservez votre<br/><em>expérience</em></h2>
+      <p>Garantissez votre table et vivez le brunch dans toute sa splendeur.<br/>Nous vous attendons avec impatience.</p>
+      <div class="cta-buttons">
+        <a href="reservation.html" class="btn btn-primary">Réserver Maintenant</a>
+        <a href="tel:+221781456344" class="btn btn-outline">+221.78.145.63.44</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo-text" style="font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 0.1em; color: var(--beige);">MERAKI</div>
+        <div class="nav-logo-sub" style="margin-top: 0.3rem;">Brunch House · Dakar</div>
+        <p class="footer-desc">Mettre son âme dans chaque plat. Une expérience culinaire unique au cœur des Almadies.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/meraki.brunch.dkr" class="social-link" target="_blank">📷</a>
+          <a href="#" class="social-link">👤</a>
+          <a href="tel:+221781456344" class="social-link">📞</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="menu.html">Notre Menu</a></li>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Horaires</div>
+        <ul class="footer-links">
+          <li><a>Mardi – Dimanche</a></li>
+          <li><a>08h00 – 20h00</a></li>
+          <li><a style="color: var(--gold-light);">Lundi</a></li>
+          <li><a>09h00 – 17h00</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Contact</div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📍</span>
+          <span>Route de la Corniche Ouest, Almadies, Dakar — À côté du Restaurant Delya</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📞</span>
+          <span>+221.78.145.63.44</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📷</span>
+          <span>@meraki.brunch.dkr</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 Meraki Brunch House. Tous droits réservés.</span>
+      <span>Dakar, Sénégal</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function switchTab(panel, btn) {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + panel).classList.add('active');
+      // Re-observe fade elements
+      document.querySelectorAll('.fade-up').forEach(el => {
+        if (!el.classList.contains('visible')) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight) el.classList.add('visible');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

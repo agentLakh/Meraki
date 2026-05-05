@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meraki Brunch House — Dakar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-links left">
+      <a href="#accueil">Accueil</a>
+      <a href="#menu">Menu</a>
+    </div>
+    <a href="#accueil" class="nav-logo">
+      <img src="images/logo.jpg" alt="Meraki Brunch House">
+    </a>
+    <div class="nav-links right">
+      <a href="#apropos">À Propos</a>
+      <a href="#reservation" class="nav-cta">Réserver</a>
+    </div>
+  </div>
+  <div class="nav-mobile">
+    <a href="#accueil" class="nav-logo-mobile"><img src="images/logo.jpg" alt="Meraki"></a>
+    <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#accueil" onclick="toggleMenu()">Accueil</a>
+    <a href="#menu" onclick="toggleMenu()">Menu</a>
+    <a href="#apropos" onclick="toggleMenu()">À Propos</a>
+    <a href="#reservation" onclick="toggleMenu()">Réserver</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="accueil" class="hero">
+  <div class="hero-bg">
+    <div class="hero-grain"></div>
+    <div class="hero-lines"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Dakar · Almadies</p>
+    <h1 class="hero-title">
+      <span class="line1">Meraki</span>
+      <span class="line2">Brunch<em>&</em>Coffee</span>
+    </h1>
+    <p class="hero-sub">Fait avec âme. Servi avec soin.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Voir le Menu</a>
+      <a href="#reservation" class="btn-ghost">Réserver une Table</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="badge-ring">
+      <span>Made with Fresh Ingredients · Made with Fresh Ingredients · </span>
+    </div>
+    <div class="badge-center">M</div>
+  </div>
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+  <div class="hero-hours">
+    <div class="hour-item"><span>Lun</span><strong>9h – 17h</strong></div>
+    <div class="hour-sep">·</div>
+    <div class="hour-item"><span>Mar–Dim</span><strong>8h – 20h</strong></div>
+  </div>
+</section>
+
+<!-- AMBIANCE STRIP -->
+<div class="ambiance-strip">
+  <div class="ambiance-images">
+    <div class="amb-img" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80')"></div>
+    <div class="amb-img" style="background-image:url('https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80')"></div>
+    <div class="amb-img" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80')"></div>
+    <div class="amb-img" style="background-image:url('https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=400&q=80')"></div>
+    <div class="amb-img" style="background-image:url('https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=400&q=80')"></div>
+  </div>
+  <div class="ambiance-text">
+    <h2>Un lieu pensé<br><em>pour vous</em></h2>
+    <p>Chaque plat est préparé avec des ingrédients frais, chaque moment est une invitation à savourer la vie.</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="section-header">
+    <p class="section-tag">Notre Carte</p>
+    <h2>Le Menu <em>Meraki</em></h2>
+    <p class="section-desc">Une sélection soignée pour chaque moment de votre journée</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab active" onclick="showCategory('petit-dej')">Petit-Déjeuner</button>
+    <button class="tab" onclick="showCategory('brunch')">Brunch</button>
+    <button class="tab" onclick="showCategory('toast')">Toast & Burger</button>
+    <button class="tab" onclick="showCategory('desserts')">Desserts</button>
+    <button class="tab" onclick="showCategory('boissons')">Boissons</button>
+  </div>
+
+  <!-- PETIT-DÉJEUNER -->
+  <div class="menu-category active" id="petit-dej">
+    <div class="menu-grid">
+      <div class="menu-card featured">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <h3>Egg Muffin</h3><span class="price">7 000 F</span>
+          </div>
+          <p>Pain muffin, bacon de bœuf, cheddar, œuf au plat, pommes sautées, crudités</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Bagel César</h3><span class="price">8 000 F</span></div>
+          <p>Grand pain bagel à l'ail, cream cheese, poulet pané, parmesan, dinde, laitue et accompagnements</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Bagel Saumon</h3><span class="price">9 000 F</span></div>
+          <p>Grand pain bagel, crème d'aneth, saumon, avocat, salade et accompagnements</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Pâtes Alfredo</h3><span class="price">8 500 F</span></div>
+          <p>Pâtes, sauce crème et parmesan, poulet ou crevettes champignons</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Plateau Breakfast</h3><span class="price">9 500 F</span></div>
+          <p>Pain grillé, saucisse de volaille, galette de pommes de terre, salade, haricots blancs, bacon</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Œufs Bénédicte Bacon</h3><span class="price">8 000 F</span></div>
+          <p>Pain brioché, sauce tartare, saumon fumé ou bacon, sauce hollandaise, œuf poché, pommes de terre sautées</p>
+          <span class="tag">+2000F Saumon</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-also">
+      <h4>Également</h4>
+      <div class="menu-list">
+        <div class="menu-list-item"><span>Salade Burrata</span><span>10 500 F</span></div>
+        <div class="menu-list-item"><span>Croissant Salé — Saumon Boursin</span><span>5 500 F</span></div>
+        <div class="menu-list-item"><span>Croissant Salé — Bressaola Comté</span><span>6 500 F</span></div>
+        <div class="menu-list-item"><span>Brioche Cheddar Bacon</span><span>8 000 F</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRUNCH -->
+  <div class="menu-category" id="brunch">
+    <div class="menu-grid">
+      <div class="menu-card featured">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Brunch Parisien</h3><span class="price">13 000 F</span></div>
+          <p>Viennoiseries, crêpe jambon béchamel, fruits, yaourt, chocolat chaud, jus orange</p>
+          <span class="tag tag-gold">★ Signature</span>
+        </div>
+      </div>
+      <div class="menu-card featured">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Découverte</h3><span class="price">16 000 F</span></div>
+          <p>1 latté ou Ice Tea · 1 plat au choix (hors burgers) · 1 dessert au choix</p>
+          <span class="tag tag-gold">★ Formule</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST & BURGER -->
+  <div class="menu-category" id="toast">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1603046891739-d674de85c7e7?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Avocado Toast</h3><span class="price">8 500 F</span></div>
+          <p>Pain de campagne, guacamole, jambon de bœuf, tomates cerises, pommes de terre sautées, salade</p>
+          <span class="tag">+2000F Saumon</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Chilli Con Carne Toast</h3><span class="price">9 000 F</span></div>
+          <p>Pain, guacamole, viande hachée, sauce chilli, galette de riz, pommes de terre sautées, salade</p>
+        </div>
+      </div>
+      <div class="menu-card featured">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Signature Burger</h3><span class="price">11 500 F</span></div>
+          <p>Pain brioché, steak, cheddar, sauce crème champignons, salade crudité, pommes de terre sautées</p>
+          <span class="tag tag-gold">★ Signature</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1586816001966-79b736744398?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Crispy Burger</h3><span class="price">12 000 F</span></div>
+          <p>Bun brioché, sweet spicy mayo, poulet frit façon asiatique, cheddar fondu, pickles, crudités</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="menu-category" id="desserts">
+    <div class="menu-grid">
+      <div class="menu-card featured">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Fluffy Pancakes</h3><span class="price">6 000 F</span></div>
+          <p>Pancakes nuageux, coulis fruits rouges ou caramel spéculos</p>
+          <span class="tag tag-gold">★ Favori</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Pancake Tiramisu</h3><span class="price">5 000 F</span></div>
+          <p>Pancakes moelleux, coulis fruits rouges ou caramel spéculos</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Pain Perdu</h3><span class="price">5 000 F</span></div>
+          <p>Brioche façon pain perdu, coulis caramel ou fruits rouges</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background-image:url('https://images.unsplash.com/photo-1519676867240-f03562e64548?w=600&q=80')"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-top"><h3>Crêpes</h3><span class="price">4 000 F</span></div>
+          <p>2 crêpes, nappage au choix : Nutella · fraise · sucre · caramel</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOISSONS -->
+  <div class="menu-category" id="boissons">
+    <div class="drinks-grid">
+      <div class="drinks-col">
+        <h3 class="drinks-cat">Classiques</h3>
+        <div class="drinks-list">
+          <div class="drink-item"><span>Espresso</span><span>1 500 F</span></div>
+          <div class="drink-item"><span>Double Espresso</span><span>2 000 F</span></div>
+          <div class="drink-item"><span>Americano</span><span>2 500 F</span></div>
+          <div class="drink-item"><span>Cappuccino</span><span>2 500 F</span></div>
+          <div class="drink-item"><span>Chocolat Chaud & Chantilly</span><span>4 500 F</span></div>
+        </div>
+        <h3 class="drinks-cat">Lattés <em>Chaud ou Froid — 3 500 F</em></h3>
+        <div class="drinks-list">
+          <div class="drink-item"><span>Latté Vanille</span></div>
+          <div class="drink-item"><span>Latté Noisette</span></div>
+          <div class="drink-item"><span>Latté Caramel</span></div>
+          <div class="drink-item"><span>Pink Latté</span><span class="drink-desc">Betterave, lait, vanille</span></div>
+          <div class="drink-item"><span>Turmeric Latte</span><span class="drink-desc">Curcuma, lait, sucre de canne</span></div>
+          <div class="drink-item"><span>Mocha Blanc</span></div>
+          <div class="drink-item"><span>Tchai Latte</span></div>
+        </div>
+      </div>
+      <div class="drinks-col">
+        <h3 class="drinks-cat">Ice Tea <em>3 500 F</em></h3>
+        <div class="drinks-list">
+          <div class="drink-item"><span>Pêche Hibiscus</span><span class="drink-desc">Thé vert, pêche, hibiscus infusé</span></div>
+          <div class="drink-item"><span>Pamplemousse Lychee</span></div>
+          <div class="drink-item"><span>Mangue Passion</span></div>
+          <div class="drink-item"><span>Fraise Citron</span></div>
+        </div>
+        <h3 class="drinks-cat">Smoothie <em>4 000 F</em></h3>
+        <div class="drinks-list">
+          <div class="drink-item"><span>Blue Piña</span><span class="drink-desc">Coco, mangue, ananas, curaçao</span></div>
+          <div class="drink-item"><span>Sunset Tropical</span><span class="drink-desc">Ananas, mangue, passion, fruit du dragon</span></div>
+          <div class="drink-item"><span>Healthy Peanut</span><span class="drink-desc">Datte, lait d'amande, peanut butter</span></div>
+        </div>
+        <h3 class="drinks-cat">Matcha</h3>
+        <div class="drinks-list">
+          <div class="drink-item"><span>Matcha Classique</span><span>3 500 F</span></div>
+          <div class="drink-item"><span>Matcha Vanilla Latte</span><span>4 000 F</span></div>
+          <div class="drink-item"><span>Strawberry Matcha</span><span>4 500 F</span></div>
+          <div class="drink-item"><span>Matcha XXL 600ml</span><span>6 000 F</span></div>
+        </div>
+        <p class="drinks-note">Lait végétal +1 000 F</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-images-raw">
+    <p class="menu-dl-note">Retrouvez l'intégralité de nos cartes ici :</p>
+    <div class="menu-raw-grid">
+      <img src="images/menu-food.jpg" alt="Menu Meraki Food" loading="lazy">
+      <img src="images/menu-drinks.jpg" alt="Menu Meraki Boissons" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos" class="about-section">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-img-stack">
+        <div class="about-img a1" style="background-image:url('https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=600&q=80')"></div>
+        <div class="about-img a2" style="background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80')"></div>
+        <div class="about-quote">"Meraki — faire quelque chose avec âme, créativité et amour."</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-tag">Notre Histoire</p>
+      <h2>Plus qu'un café,<br><em>une expérience</em></h2>
+      <p>Niché à Dakar dans le quartier prisé des Almadies, Meraki Brunch House est né d'une passion simple : offrir un moment de grâce dans votre journée. Chaque assiette est pensée, chaque saveur est choisie avec soin.</p>
+      <p>Nous croyons que bien manger, c'est aussi bien vivre. C'est pourquoi nous sélectionnons des ingrédients frais, travaillons avec amour et vous accueillons dans un cadre raffiné où vous pouvez prendre le temps.</p>
+      <div class="about-values">
+        <div class="value-item">
+          <span class="value-icon">✦</span>
+          <div><strong>Ingrédients Frais</strong><p>Sélectionnés chaque matin</p></div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon">✦</span>
+          <div><strong>Fait Maison</strong><p>Chaque plat préparé avec soin</p></div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon">✦</span>
+          <div><strong>Cadre Élégant</strong><p>Un lieu pensé pour votre bien-être</p></div>
+        </div>
+      </div>
+      <div class="about-info">
+        <div class="info-block">
+          <span class="info-label">Adresse</span>
+          <span>Route de la Corniche Ouest, Almadies<br>À côté du Restaurant Delya, Dakar</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Horaires</span>
+          <span>Lundi : 9h – 17h<br>Mardi – Dimanche : 8h – 20h</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Contact</span>
+          <span>+221 78 145 63 44<br>@meraki.brunch.dkr</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSERVATION -->
+<section id="reservation" class="reservation-section">
+  <div class="res-bg"></div>
+  <div class="res-inner">
+    <div class="res-text">
+      <p class="section-tag light">Réservation</p>
+      <h2>Réservez<br><em>votre table</em></h2>
+      <p>Assurez-vous une place dans notre espace en réservant à l'avance. Nous avons hâte de vous accueillir.</p>
+      <div class="res-contact">
+        <a href="tel:+221781456344" class="res-phone">
+          <span class="res-icon">☎</span>
+          <div><small>Appelez-nous</small><strong>+221 78 145 63 44</strong></div>
+        </a>
+        <a href="https://instagram.com/meraki.brunch.dkr" target="_blank" class="res-phone">
+          <span class="res-icon">◈</span>
+          <div><small>Instagram</small><strong>@meraki.brunch.dkr</strong></div>
+        </a>
+      </div>
+    </div>
+    <div class="res-form-wrap">
+      <form class="res-form" onsubmit="handleReservation(event)">
+        <h3>Formulaire de Réservation</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom & Nom</label>
+            <input type="text" placeholder="Ex: Aminata Diallo" required>
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" placeholder="+221 7X XXX XX XX" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" required>
+          </div>
+          <div class="form-group">
+            <label>Heure</label>
+            <select required>
+              <option value="">Choisir</option>
+              <option>08:00</option><option>09:00</option><option>10:00</option>
+              <option>11:00</option><option>12:00</option><option>13:00</option>
+              <option>14:00</option><option>15:00</option><option>16:00</option>
+              <option>17:00</option><option>18:00</option><option>19:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nombre de personnes</label>
+          <div class="guests-picker">
+            <button type="button" onclick="changeGuests(-1)">−</button>
+            <span id="guestCount">2</span>
+            <button type="button" onclick="changeGuests(1)">+</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message (optionnel)</label>
+          <textarea placeholder="Occasion spéciale, allergies, préférences..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-primary full">Confirmer la Réservation</button>
+        <p class="form-note">Nous vous confirmerons par téléphone dans les 24h.</p>
+      </form>
+      <div class="res-success" id="resSuccess" style="display:none">
+        <div class="success-icon">✓</div>
+        <h3>Demande envoyée !</h3>
+        <p>Merci pour votre réservation. Notre équipe vous contactera très prochainement pour confirmer votre table.</p>
+        <button onclick="resetForm()" class="btn-ghost-dark">Nouvelle Réservation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="images/logo.jpg" alt="Meraki Brunch House">
+      <p>Votre brunch spot favori à Dakar</p>
+    </div>
+    <div class="footer-links">
+      <a href="#accueil">Accueil</a>
+      <a href="#menu">Menu</a>
+      <a href="#apropos">À Propos</a>
+      <a href="#reservation">Réserver</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com/meraki.brunch.dkr" target="_blank">Instagram</a>
+      <a href="tel:+221781456344">+221 78 145 63 44</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Meraki Brunch House · Almadies, Dakar · Tous droits réservés</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

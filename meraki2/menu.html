@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Meraki Brunch House</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== MENU HERO ===== */
+    .menu-hero {
+      height: 55vh;
+      min-height: 400px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 5rem 4rem;
+      overflow: hidden;
+    }
+
+    .menu-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,18,8,0.9) 30%, rgba(28,18,8,0.3) 100%);
+    }
+
+    .menu-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-hero-content .section-label {
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .menu-hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 7rem);
+      font-weight: 300;
+      color: var(--beige);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+    }
+
+    .menu-hero-content h1 em {
+      font-style: italic;
+      color: var(--gold-pale);
+    }
+
+    .menu-hero-note {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: rgba(242,234,216,0.6);
+    }
+
+    .menu-hero-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ===== STICKY CATEGORY NAV ===== */
+    .cat-nav {
+      position: sticky;
+      top: 64px;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 0 4rem;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .cat-nav::-webkit-scrollbar { display: none; }
+
+    .cat-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1.2rem 1.8rem;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .cat-nav-link:hover,
+    .cat-nav-link.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ===== MENU BODY ===== */
+    .menu-body {
+      padding: 5rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .menu-section {
+      margin-bottom: 6rem;
+    }
+
+    .menu-section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 400;
+      color: var(--brown);
+      line-height: 1;
+    }
+
+    .menu-section-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 0.1em;
+      flex: 1;
+    }
+
+    /* === LIST STYLE ITEMS (for simple items) === */
+    .menu-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .menu-list-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1.5rem 2rem;
+      background: white;
+      transition: background 0.3s ease;
+    }
+
+    .menu-list-item:hover { background: var(--parchment); }
+
+    .menu-list-item-left {}
+
+    .menu-list-item-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--brown);
+      margin-bottom: 0.3rem;
+    }
+
+    .menu-list-item-desc {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    .menu-list-item-price {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-list-item-price small {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .menu-tag {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: white;
+      margin-left: 0.6rem;
+      vertical-align: middle;
+    }
+
+    .menu-tag.tag-new { background: var(--brown); }
+    .menu-tag.tag-veg { background: #5A7A3A; }
+
+    /* === CARD STYLE ITEMS (featured) === */
+    .menu-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .menu-featured-card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--border-soft);
+      transition: var(--transition);
+    }
+
+    .menu-featured-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-6px);
+    }
+
+    .menu-featured-card-img-wrap {
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .menu-featured-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .menu-featured-card:hover .menu-featured-card-img { transform: scale(1.07); }
+
+    .menu-featured-card-body {
+      padding: 1.5rem 1.8rem 2rem;
+    }
+
+    .menu-featured-cat {
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-featured-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-featured-desc {
+      font-size: 0.77rem;
+      line-height: 1.7;
+      color: var(--text-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .menu-featured-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .menu-featured-price {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .menu-featured-price small {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      color: var(--text-light);
+    }
+
+    .menu-featured-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* === BOISSONS SPECIAL LAYOUT === */
+    .boissons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .boissons-col-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--brown);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .boisson-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .boisson-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .boisson-desc {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .boisson-price {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* === DRINK PHOTO BANNER === */
+    .drinks-banner {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+      margin-bottom: 5rem;
+    }
+
+    .drinks-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .drinks-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(28,18,8,0.85) 40%, transparent 100%);
+      display: flex;
+      align-items: center;
+      padding: 4rem;
+    }
+
+    .drinks-banner-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 4rem);
+      font-weight: 300;
+      color: var(--beige);
+      margin-bottom: 0.5rem;
+    }
+
+    .drinks-banner-text h2 em { color: var(--gold-pale); font-style: italic; }
+
+    .drinks-banner-text p {
+      font-size: 0.82rem;
+      color: rgba(242,234,216,0.6);
+      max-width: 320px;
+      line-height: 1.7;
+    }
+
+    /* === ALLERGEN NOTE === */
+    .allergen-note {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      padding: 1.5rem 2rem;
+      margin-top: 4rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .allergen-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+
+    .allergen-text { font-size: 0.78rem; color: var(--text-light); line-height: 1.7; }
+    .allergen-text strong { color: var(--brown); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .menu-body { padding: 4rem 2rem; }
+      .menu-cards-grid { grid-template-columns: 1fr 1fr; }
+      .boissons-grid { grid-template-columns: 1fr 1fr; }
+      .cat-nav { padding: 0 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .menu-hero { padding: 3rem 2rem; }
+      .menu-list { grid-template-columns: 1fr; }
+      .menu-cards-grid { grid-template-columns: 1fr; }
+      .boissons-grid { grid-template-columns: 1fr; }
+      .drinks-banner { height: 280px; }
+    }
+  </style>
+</head>
+<body class="grain">
+
+  <!-- NAV -->
+  <nav class="nav scrolled" id="mainNav">
+    <div class="nav-logo">
+      <div>
+        <div class="nav-logo-text">Meraki</div>
+        <div class="nav-logo-sub">Brunch & Coffee · Dakar</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="about.html">À Propos</a></li>
+      <li><a href="reservation.html" class="nav-cta">Réserver</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileClose">✕</button>
+    <a href="index.html">Accueil</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">À Propos</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="menu-hero">
+    <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1400&q=85&fit=crop" alt="Menu Meraki" class="menu-hero-bg" />
+    <div class="menu-hero-overlay"></div>
+    <div class="menu-hero-content">
+      <span class="section-label">Meraki Brunch House</span>
+      <h1>Notre <em>Menu</em></h1>
+      <div class="menu-hero-note">
+        <div class="menu-hero-dot"></div>
+        <span>Ingrédients frais · Fait maison · 100% Halal</span>
+        <div class="menu-hero-dot"></div>
+        <span>Prix en Francs CFA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY CATEGORY NAV -->
+  <nav class="cat-nav" id="catNav">
+    <a class="cat-nav-link active" href="#petit-dejeuner">☕ Petit-Déjeuner</a>
+    <a class="cat-nav-link" href="#plateau">🍳 Plateau Breakfast</a>
+    <a class="cat-nav-link" href="#brunch">🥂 Brunch</a>
+    <a class="cat-nav-link" href="#salade">🥗 Salade</a>
+    <a class="cat-nav-link" href="#toasts">🥑 Toasts & Burgers</a>
+    <a class="cat-nav-link" href="#desserts">🍰 Desserts</a>
+    <a class="cat-nav-link" href="#boissons">☕ Boissons</a>
+  </nav>
+
+  <!-- MENU BODY -->
+  <div class="menu-body">
+
+    <!-- ===== PETIT-DÉJEUNER ===== -->
+    <section class="menu-section fade-up" id="petit-dejeuner">
+      <div class="menu-section-header">
+        <h2 class="menu-section-title">Petit-Déjeuner</h2>
+        <span class="menu-section-subtitle">Pour commencer la journée du bon pied</span>
+      </div>
+
+      <div class="menu-cards-grid">
+        <div class="menu-featured-card fade-up">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=85&fit=crop" alt="Egg Muffin" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Petit-Déjeuner</div>
+            <div class="menu-featured-name">Egg Muffin</div>
+            <div class="menu-featured-desc">Pain muffin, bacon de bœuf, cheddar, œuf au plat, pommes sautées, crudités</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">7 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🍳</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-featured-card fade-up fade-up-delay-1">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600&q=85&fit=crop" alt="Bagel César" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Petit-Déjeuner</div>
+            <div class="menu-featured-name">Bagel César</div>
+            <div class="menu-featured-desc">Grand pain bagel à l'ail, cream cheese, poulet pané, parmesan, dinde, laitue et accompagnements</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">8 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🥯</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-featured-card fade-up fade-up-delay-2">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1594007773782-e9a69ce55cf0?w=600&q=85&fit=crop" alt="Bagel Saumon" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Petit-Déjeuner</div>
+            <div class="menu-featured-name">Bagel Saumon</div>
+            <div class="menu-featured-desc">Grand pain bagel, crème d'Aneth, saumon fumé, avocat, salade et accompagnements</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">9 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🐟</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pâtes Alfredo list style -->
+      <div class="menu-list" style="margin-top: 1.5rem;">
+        <div class="menu-list-item fade-up">
+          <div class="menu-list-item-left">
+            <div class="menu-list-item-name">Pâtes Alfredo</div>
+            <div class="menu-list-item-desc">Pâtes, sauce crème et parmesan, poulet ou crevettes champignons</div>
+          </div>
+          <div class="menu-list-item-price">8 500 <small>FCFA</small></div>
+        </div>
+        <div class="menu-list-item fade-up fade-up-delay-1">
+          <div class="menu-list-item-left">
+            <div class="menu-list-item-name">Brioche Cheddar Bacon</div>
+            <div class="menu-list-item-desc">Pain brioché, sauce cheddar, omelette, bacon halal, pommes de terre sautées</div>
+          </div>
+          <div class="menu-list-item-price">8 000 <small>FCFA</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLATEAU BREAKFAST ===== -->
+    <section class="menu-section fade-up" id="plateau">
+      <div class="menu-section-header">
+        <h2 class="menu-section-title">Plateau Breakfast</h2>
+        <span class="menu-section-subtitle">Un festin complet servi en plateau</span>
+      </div>
+
+      <div class="menu-cards-grid">
+        <div class="menu-featured-card fade-up" style="grid-column: 1 / 3;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr;">
+            <div class="menu-featured-card-img-wrap" style="height: 280px;">
+              <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=700&q=85&fit=crop" alt="Plateau Breakfast" class="menu-featured-card-img" />
+            </div>
+            <div class="menu-featured-card-body" style="display: flex; flex-direction: column; justify-content: center; padding: 2rem 2.5rem;">
+              <div class="menu-featured-cat">Plateau Complet</div>
+              <div class="menu-featured-name" style="font-size: 1.8rem;">Plateau Breakfast</div>
+              <div class="menu-featured-desc">Pain grillé, saucisse de volaille, galette de pommes de terre, salade, haricots blancs, bacon halal</div>
+              <div class="menu-featured-footer">
+                <div class="menu-featured-price" style="font-size: 2rem;">9 500 <small>FCFA</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-featured-card fade-up fade-up-delay-1">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600&q=85&fit=crop" alt="Oeufs Bénédicte" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Oeufs Bénédicte</div>
+            <div class="menu-featured-name">Bénédicte Bacon <span class="menu-tag">Signature</span></div>
+            <div class="menu-featured-desc">Pain brioché, sauce tartare, bacon halal, sauce hollandaise, œuf poché, pommes de terre sautées. <em style="color: var(--gold);">+2000 avec saumon fumé</em></div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">8 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🥚</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Croissants Salés -->
+      <div style="margin-top: 3rem;">
+        <div style="font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; font-weight: 500;">Croissants Salés</div>
+        <div class="menu-list">
+          <div class="menu-list-item fade-up">
+            <div class="menu-list-item-left">
+              <div class="menu-list-item-name">Saumon — Boursin</div>
+              <div class="menu-list-item-desc">Croissant croustillant, saumon fumé, fromage Boursin</div>
+            </div>
+            <div class="menu-list-item-price">5 500 <small>FCFA</small></div>
+          </div>
+          <div class="menu-list-item fade-up fade-up-delay-1">
+            <div class="menu-list-item-left">
+              <div class="menu-list-item-name">Bressaola — Comté</div>
+              <div class="menu-list-item-desc">Croissant croustillant, bressaola, fromage Comté affiné</div>
+            </div>
+            <div class="menu-list-item-price">6 500 <small>FCFA</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BRUNCH ===== -->
+    <section class="menu-section fade-up" id="brunch">
+      <div class="menu-section-header">
+        <h2 class="menu-section-title">Brunch</h2>
+        <span class="menu-section-subtitle">L'expérience Meraki dans toute sa splendeur</span>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-list-item fade-up" style="padding: 2rem;">
+          <div class="menu-list-item-left">
+            <div class="menu-list-item-name">Brunch Parisien <span class="menu-tag">Best-seller</span></div>
+            <div class="menu-list-item-desc">Viennoiseries, crêpe jambon béchamel, fruits frais, yaourt, chocolat chaud, jus d'orange</div>
+          </div>
+          <div class="menu-list-item-price" style="font-size: 1.8rem;">13 000 <small>FCFA</small></div>
+        </div>
+        <div class="menu-list-item fade-up fade-up-delay-1" style="padding: 2rem;">
+          <div class="menu-list-item-left">
+            <div class="menu-list-item-name">Découverte <span class="menu-tag tag-new">Offre</span></div>
+            <div class="menu-list-item-desc">1 latté ou Ice Tea + 1 plat au choix (hors burgers) + 1 dessert au choix</div>
+          </div>
+          <div class="menu-list-item-price" style="font-size: 1.8rem;">16 000 <small>FCFA</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SALADE ===== -->
+    <section class="menu-section fade-up" id="salade">
+      <div class="menu-section-header">
+        <h2 class="menu-section-title">Salade</h2>
+        <span class="menu-section-subtitle">Fraîcheur et raffinement</span>
+      </div>
+
+      <div class="menu-featured-card fade-up" style="max-width: 600px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr;">
+          <div class="menu-featured-card-img-wrap" style="height: 260px;">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=85&fit=crop" alt="Salade Burrata" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body" style="display: flex; flex-direction: column; justify-content: center;">
+            <div class="menu-featured-cat">Salade</div>
+            <div class="menu-featured-name">Salade Burrata</div>
+            <div class="menu-featured-desc">Salade, pâtes, pesto, œufs mollets, cecina halal, burrata crémeuse, crème balsamique</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">10 500 <small>FCFA</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOASTS & BURGERS ===== -->
+    <section class="menu-section fade-up" id="toasts">
+      <div class="menu-section-header">
+        <h2 class="menu-section-title">Toasts & Burgers</h2>
+        <span class="menu-section-subtitle">Nos incontournables</span>
+      </div>
+
+      <div class="menu-cards-grid">
+        <div class="menu-featured-card fade-up">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1603046891744-76e6481cf539?w=600&q=85&fit=crop" alt="Avocado Toast" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Toast</div>
+            <div class="menu-featured-name">Avocado Toast</div>
+            <div class="menu-featured-desc">Pain de campagne, guacamole, jambon de bœuf, tomates cerises, pommes de terre sautées, salade. <em style="color:var(--gold);">+2000 saumon</em></div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">8 500 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🥑</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-featured-card fade-up fade-up-delay-1">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=85&fit=crop" alt="Chilli Con Carne Toast" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Toast</div>
+            <div class="menu-featured-name">Chilli Con Carne Toast</div>
+            <div class="menu-featured-desc">Pain, guacamole, viande hachée halal, sauce chilli, galette de riz, pommes de terre sautées, salade</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">9 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🌶️</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-featured-card fade-up fade-up-delay-2">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=85&fit=crop" alt="Signature Burger" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Burger</div>
+            <div class="menu-featured-name">Signature Burger <span class="menu-tag">Signature</span></div>
+            <div class="menu-featured-desc">Pain brioché, steak halal, cheddar, sauce crème champignons, salade crudité, pommes de terre sautées</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">11 500 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🍔</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-featured-card fade-up">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?w=600&q=85&fit=crop" alt="Crispy Burger" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Burger</div>
+            <div class="menu-featured-name">Crispy Burger</div>
+            <div class="menu-featured-desc">Bun brioché, sweet spicy mayo, poulet frit façon asiatique, cheddar fondu, pickles, crudités</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">12 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🍗</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-featured-card fade-up fade-up-delay-1">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=85&fit=crop" alt="Brioche Saumon" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Brioche</div>
+            <div class="menu-featured-name">Brioche Saumon Bénédicte</div>
+            <div class="menu-featured-desc">Pain brioché, sauce tartare, saumon fumé, sauce hollandaise, œuf poché, pommes de terre sautées</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">10 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🐟</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DESSERTS ===== -->
+    <section class="menu-section fade-up" id="desserts">
+      <div class="menu-section-header">
+        <h2 class="menu-section-title">Desserts</h2>
+        <span class="menu-section-subtitle">La note sucrée qui couronne le repas</span>
+      </div>
+
+      <div class="menu-cards-grid">
+        <div class="menu-featured-card fade-up">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600&q=85&fit=crop" alt="Fluffy Pancakes" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Pancakes</div>
+            <div class="menu-featured-name">Fluffy Pancakes <span class="menu-tag">Best-seller</span></div>
+            <div class="menu-featured-desc">Pancakes nuageux, coulis fruits rouges ou caramel spéculos</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">6 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🥞</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-featured-card fade-up fade-up-delay-1">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=600&q=85&fit=crop" alt="Pancake Tiramisu" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Pancakes</div>
+            <div class="menu-featured-name">Pancake Tiramisu</div>
+            <div class="menu-featured-desc">Pancakes moelleux, coulis fruits rouges ou caramel spéculos</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">5 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">✨</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-featured-card fade-up fade-up-delay-2">
+          <div class="menu-featured-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1515516969-d4008cc6241a?w=600&q=85&fit=crop" alt="Crêpes" class="menu-featured-card-img" />
+          </div>
+          <div class="menu-featured-card-body">
+            <div class="menu-featured-cat">Crêpes</div>
+            <div class="menu-featured-name">Crêpes Maison</div>
+            <div class="menu-featured-desc">2 crêpes, nappage au choix : Nutella • Fraise • Sucre • Caramel</div>
+            <div class="menu-featured-footer">
+              <div class="menu-featured-price">4 000 <small>FCFA</small></div>
+              <div class="menu-featured-badge">🍓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-list" style="margin-top: 1.5rem;">
+        <div class="menu-list-item fade-up">
+          <div class="menu-list-item-left">
+            <div class="menu-list-item-name">Pain Perdu</div>
+            <div class="menu-list-item-desc">Brioche façon pain perdu, coulis caramel ou fruits rouges</div>
+          </div>
+          <div class="menu-list-item-price">5 000 <small>FCFA</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOISSONS ===== -->
+    <div class="drinks-banner fade-up">
+      <img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=1400&q=85&fit=crop" alt="Boissons Meraki" />
+      <div class="drinks-banner-overlay">
+        <div class="drinks-banner-text">
+          <h2>Nos <em>Boissons</em></h2>
+          <p>Cafés d'auteur, matchas signatures, smoothies exotiques et ice teas maison — conçus pour enchanter.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="menu-section fade-up" id="boissons">
+      <div class="menu-section-header">
+        <h2 class="menu-section-title">Boissons</h2>
+        <span class="menu-section-subtitle">Carte temporaire · Ouverture 07h</span>
+      </div>
+
+      <div class="boissons-grid">
+        <!-- Classiques + Lattés -->
+        <div>
+          <div class="boissons-col-title">Classiques</div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Expresso</div>
+            </div>
+            <div class="boisson-price">1 500</div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Double Expresso</div>
+            </div>
+            <div class="boisson-price">2 000</div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Americano</div>
+            </div>
+            <div class="boisson-price">2 500</div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Cappuccino</div>
+            </div>
+            <div class="boisson-price">2 500</div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Chocolat Chaud & Chantilly</div>
+            </div>
+            <div class="boisson-price">4 500</div>
+          </div>
+
+          <div class="boissons-col-title" style="margin-top: 2.5rem;">Lattés <small style="font-size:0.7rem; font-weight:400; color: var(--text-light); margin-left: 0.5rem;">Chaud ou Froid — 3 500 FCFA</small></div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Latté Vanille</div>
+              <div class="boisson-desc">Shot café, lait, vanille</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Latté Noisette</div>
+              <div class="boisson-desc">Shot café, lait, noisette</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Latté Caramel</div>
+              <div class="boisson-desc">Shot café, lait, caramel</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Pink Latté</div>
+              <div class="boisson-desc">Betterave, lait, vanille</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Turmeric Latte</div>
+              <div class="boisson-desc">Curcuma, lait, sucre de canne</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Mocha Blanc</div>
+              <div class="boisson-desc">Shot café, lait, chocolat blanc</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Tchai Latte</div>
+              <div class="boisson-desc">Épices chai, lait vapeur</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ice Tea + Smoothies -->
+        <div>
+          <div class="boissons-col-title">Ice Tea <small style="font-size:0.7rem; font-weight:400; color: var(--text-light); margin-left: 0.5rem;">3 500 FCFA</small></div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Pêche Hibiscus</div>
+              <div class="boisson-desc">Thé vert, pêche, hibiscus infusé</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Pamplemousse – Lychee</div>
+              <div class="boisson-desc">Thé vert, pamplemousse, lychee</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Mangue Passion</div>
+              <div class="boisson-desc">Thé vert, mangue, purée de passion</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Fraise – Citron</div>
+              <div class="boisson-desc">Thé vert, fraises fraîches, citron</div>
+            </div>
+          </div>
+
+          <div class="boissons-col-title" style="margin-top: 2.5rem;">Smoothies <small style="font-size:0.7rem; font-weight:400; color: var(--text-light); margin-left: 0.5rem;">4 000 FCFA</small></div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Blue Piña</div>
+              <div class="boisson-desc">Lait de coco, mangue, ananas, curaçao</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Sunset Tropical</div>
+              <div class="boisson-desc">Ananas, mangue, passion, fruit du dragon</div>
+            </div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Healthy Peanut</div>
+              <div class="boisson-desc">Datte, lait d'amande, peanut butter</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matcha -->
+        <div>
+          <div class="boissons-col-title">Matcha</div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Matcha Classique</div>
+              <div class="boisson-desc">Matcha, lait</div>
+            </div>
+            <div class="boisson-price">3 500</div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Matcha Vanilla Latte</div>
+              <div class="boisson-desc">Matcha, lait, vanille</div>
+            </div>
+            <div class="boisson-price">4 000</div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Strawberry Matcha</div>
+              <div class="boisson-desc">Matcha, lait, fraises fraîches</div>
+            </div>
+            <div class="boisson-price">4 500</div>
+          </div>
+          <div class="boisson-item fade-up">
+            <div>
+              <div class="boisson-name">Matcha XXL <span class="menu-tag">600 ml</span></div>
+              <div class="boisson-desc">Grand format — Matcha, lait</div>
+            </div>
+            <div class="boisson-price">6 000</div>
+          </div>
+
+          <div style="margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--parchment); border-left: 3px solid var(--gold); font-size: 0.75rem; color: var(--text-light); line-height: 1.6;">
+            <strong style="color: var(--brown);">🌿 Option végétale</strong><br/>
+            Lait végétal disponible en supplément : <strong>+1 000 FCFA</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Allergen Note -->
+      <div class="allergen-note fade-up">
+        <span class="allergen-icon">ℹ️</span>
+        <div class="allergen-text">
+          <strong>Informations alimentaires :</strong> Tous nos plats à base de viande sont <strong>100% Halal</strong>. Pour toute allergie ou intolérance alimentaire, merci d'en informer notre équipe avant de passer commande. Nous ferons notre possible pour adapter votre repas. Les prix sont indiqués en Francs CFA (FCFA).
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 0.1em; color: var(--beige);">MERAKI</div>
+        <div class="nav-logo-sub" style="margin-top: 0.3rem;">Brunch House · Dakar</div>
+        <p class="footer-desc">Mettre son âme dans chaque plat. Une expérience culinaire unique au cœur des Almadies.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="menu.html">Notre Menu</a></li>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Horaires</div>
+        <ul class="footer-links">
+          <li><a>Mardi – Dimanche : 08h – 20h</a></li>
+          <li><a>Lundi : 09h – 17h</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span>Route de la Corniche Ouest, Almadies, Dakar</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span>+221.78.145.63.44</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📷</span><span>@meraki.brunch.dkr</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Meraki Brunch House. Tous droits réservés.</span>
+      <span>Dakar, Sénégal</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Sticky cat nav active state on scroll
+    const sections = document.querySelectorAll('.menu-section');
+    const catLinks = document.querySelectorAll('.cat-nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        const sTop = s.offsetTop - 160;
+        if (window.scrollY >= sTop) current = s.id;
+      });
+      catLinks.forEach(l => {
+        l.classList.remove('active');
+        if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
